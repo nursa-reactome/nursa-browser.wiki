@@ -1,0 +1,107 @@
+```
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      https://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <profiles>
+    <profile>
+      <id>development</id>
+      <properties>
+          <!-- Development passwords -->
+          <neo4j.password>mine</neo4j.password>
+          <solr.password>mine</solr.password>
+      </properties>
+    </profile>
+    <profile>
+      <id>production</id>
+      <properties>
+          <!-- Production passwords -->
+          <neo4j.password>ChangeMe!</neo4j.password>
+          <solr.password>ChangeMe!</solr.password>
+      </properties>
+    </profile>
+    <profile>
+      <id>neo4j</id>
+      <properties>
+          <!-- Neo4j Configuration -->
+          <neo4j.host>localhost</neo4j.host>
+          <neo4j.port>7474</neo4j.port>
+          <neo4j.user>neo4j</neo4j.user>
+      </properties>
+    </profile>
+    <profile>
+      <id>solr</id>
+      <properties>
+          <solr.user>admin</solr.user>
+      </properties>
+    </profile>
+    <profile>
+      <id>nursa</id>
+      <properties>
+          <!-- Solr host -->
+          <solr.host>http://localhost:8983/solr/nursa</solr.host>
+      </properties>
+    </profile>
+    <profile>
+      <id>content</id>
+      <properties>
+          <!-- Interators Database -->
+          <interactors.SQLite>/usr/local/reactome/interactors/interactors.db</interactors.SQLite>
+
+          <!-- Solr Configuration -->
+          <!-- <solr.host>http://reactomedev.oicr.on.ca/sorl:8983/solr/reactome</solr.host> -->
+          <solr.host>http://localhost:8983/solr/reactome</solr.host>
+
+          <!-- Logging -->
+          <logging.dir>/usr/local/reactome/search</logging.dir>
+          <logging.database>${logging.dir}/search.db</logging.database>
+
+          <!-- Mail Configuration, using FakeSMTP -->
+          <!-- Properties are ready to use GMail, etc. -->
+          <mail.host>localhost</mail.host>
+          <mail.port>8081</mail.port>
+          <mail.username>nobody</mail.username>
+          <mail.password>nohow</mail.password>
+          <mail.enable.auth>false</mail.enable.auth>
+          <mail.error.dest>nobody@test.com</mail.error.dest>
+          <mail.support.dest>nobody@test.com</mail.support.dest>
+
+          <!-- Reactome Server to query header and footer -->
+          <template.server>http://reactomedev.oicr.on.ca/</template.server>
+      </properties>
+    </profile>
+    <profile>
+      <id>content-service</id>
+      <properties>
+          <!-- Interactor custom folder -->
+          <tuples.uploaded.files.folder>/usr/local/reactome/interactors/tuple</tuples.uploaded.files.folder>
+
+          <!--
+           The psicquic cron is not enabled for the Nursa Reactome portal
+          <psicquic.resources.cache.cron>0 */59 * * * *</psicquic.resources.cache.cron>
+           -->
+ 
+         <!-- PPTX Exporter -->
+          <diagram.json.folder>/usr/local/reactome/diagram/static</diagram.json.folder>
+          <diagram.exporter.temp.folder>/usr/local/reactome/diagram/exporter</diagram.exporter.temp.folder>
+
+          <!-- AOP: Do not enable. -->
+          <aop.enabled>false</aop.enabled>
+      </properties>
+    </profile>
+    <profile>
+        <id>analysis-service</id>
+        <properties>
+            <!-- Analysis -->
+            <analysis.structure.file>/usr/local/reactome/analysis/data/analysis.bin</analysis.structure.file>
+            <analysis.result.root>/usr/local/reactome/analysis/temp</analysis.result.root>
+            <analysis.report.log>/usr/local/reactome/analysis/report</analysis.report.log>
+            <!-- Logging -->
+            <log4j.root>/usr/local/reactome/analysis/log</log4j.root>
+            <!-- Reactome Server to query header and footer -->
+            <template.server>http://reactomedev.oicr.on.ca/</template.server>
+        </properties>
+    </profile>
+  </profiles>
+</settings>
+```
