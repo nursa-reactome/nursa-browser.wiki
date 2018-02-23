@@ -1,6 +1,7 @@
 Introduction
 ------------
-This SOP describes the steps to build and deploy the Nursa Reactome Portal.
+This SOP describes the steps to build and deploy the Nursa Reactome
+Portal.
 
 Note: For illustration purposes, we assume the following environment:
 
@@ -10,11 +11,13 @@ Note: For illustration purposes, we assume the following environment:
 
 * Solr version 7.2.1
 
-* User `me`, group `us` and password `mine`
+* User `me`, group `us`, password `mine` at host `our.org`
+
+* Curation slicing input server `curation.our.org`
+
+* CentOS-like Linux deployment server `target.our.org`
 
 * Eclipse IDE on a Mac OS development workstation
-
-* CentOS-like Linux deployment server
 
 * 04/01/2018 build date
 
@@ -25,7 +28,7 @@ Build
 -----
 
 1. Clone all of the [Nursa Reactome](https://github.com/nursa-reactome)
-   GitHub projects. The Nursa Reactome repositiory forks
+   GitHub projects. The Nursa Reactome repository forks
    selected [Reactome](https://github.com/reactome)
    and [Reactome PWP](https://github.com/reactome-pwp)
    projects and adds Nursa-specific projects.
@@ -40,19 +43,28 @@ Build
    release when a new Nursa Reactome portal is released.
 
 2. Review the project README files on GitHub. Instructions
-   forked from the Reactome GithHub repository could be
-   incomplete or inaccurate, but contain useful information.
+   in the README files forked from the Reactome GithHub repository
+   could be incomplete or inaccurate, but contain useful
+   information.
+
+   _Note_: README instructions which specify running a
+   jar file with embedded dependencies,
+   e.g. `AnalysisTools/Core`, are faulty due to a Maven
+   bug. Use an Eclipse run configuration instead as shown,
+   e.g., in the [Analysis Core Build](#build-analysis-core)
+   step below.
 
 3. Create local Eclipse projects using the
    `File` -> `Open Projects from File System...` pulldown menu
    item.
 
 4. Add Eclipse `Properties` -> `Project Facets` as necessary.
-   Servlet and Spring projects are `Dynamic Web Module` facet.
+   All projects have the Java facet. Servlet and Spring projects
+   have the `Dynamic Web Module` facet.
 
-5. Configure the Maven project according to the various
-   project README directions. Alternatively, define the
-   profiles in the [Maven Settings Template](
+5. Configure Maven projects according to the various project
+   README directions. Alternatively, define the profiles in the
+   [Maven Settings Template](
        https://github.com/nursa-reactome/browser/wiki/Maven-Settings-Template
    )
    in this wiki. The profiles defined in that template are used
@@ -63,10 +75,11 @@ Build
     for the `gsea-server` build in the next step.
 
 12. Open a console on the local repository location and build
-    the projects in reverse dependency order:
+    the following projects in reverse dependency order:
 
         (cd interactors-core; mvn clean package -U -DskipTests)
-        (cd data-content; mvn clean package -U -P development,neo4j,solr,content)
+        (cd data-content; \
+         mvn clean package -U -P development,neo4j,solr,content)
         (cd content-service; \
          mvn clean package -U -P development,neo4j,solr,content,content-service)
         (cd graph-importer; mvn clean package -U)
@@ -78,7 +91,8 @@ Build
         (cd gsea-model; mvn clean install -U)
         (cd gsea-service; mvn clean package -U -P gsea)
         (cd widgets; mvn clean install -U)
-        (cd browser; mvn clean package -U)
+        (cd browser; mvn clean install -U)
+        (cd nursa_browser; mvn clean package -U)
 
     Alternatively, run the builds in Eclipse by creating
     `Run` configurations with the appropriate Maven goals.
@@ -92,18 +106,23 @@ Build
 
     Notes:
 
-    * For now, `gsea-model`, `gsea-desktop` and
+    * As of March 2018, `gsea-model`, `gsea-desktop` and
       `nursa-model` are built and installed in the local
       workstation Maven repository, since there is no shared
-      Nursa Reactome repository available as yet.
+      Nursa Reactome repository available as yet. The `browser`
+      fork is installed locally in order to pick up the
+      Nursa-specific changes.
 
     * Similarly, `widgets` is designed for common use by
       other Reactome projects, but there is no plan to do so
       in the near future.
 
-    * `AnalysisTools/Core` is installed locally because the
-      Nursa Reactome modifications are conveniences that are
-      not merged with the base Reactome repository.
+    * The Nursa Reactome `AnalysisTools` fork has `Core`
+      modifications which are conveniences unmerged with
+      the base Reactome repository.
+
+    * The `slicingTool` fork includes a `topics.txt` file
+      tailored for the Nursa Reactome portal.
 
     * `interactors-core` need not be installed because there
       are no Nursa Reactome modifications.
@@ -143,8 +162,46 @@ Build
     symbolic links define a stable location for Maven profiles
     to generate Reactome project properties files.
 
-15. Edit ~/.bashrc and add the following root environment variables:
+15. Clone the `Reactome/CuratorTool` repository into your
+    local workspace. `CuratorTool` is a large repository,
+    but we will only use a small portion of it to set up
+    the `slicingTool` source reference in the next step.
 
+16. Create an Eclipse project from the `slicingTool`
+    directory. Set the Java build path Source to the
+    `CuratorTool/src` directory. Add all of the `slicingTool`
+    directory jar files to the build Libraries.
+
+17. Create a `slicingTool` Eclipse Java run configuration with
+    main class `org.gk.slicing.SlicingEngine` and VM arguments
+    `-Xmx8G -Djava.awt.headless=true`.
+
+21. Install MySQL locally, if necessary, and grant all
+    access to your userid, `me` in this example.
+
+22. Open an editor on the `$MYSQL_HOME/my.cnf` configuration
+    file and add the following:
+
+        [mysqld]
+        max_allowed_packet=500M
+
+    This setting is required for the
+    [slicing step](#build-slicing-step).
+
+23. Restart MySQL.
+
+24. Install Solr and create the file
+    `/usr/local/solr/server/etc/realm.properties` with the
+    following content:
+    ```
+    admin: mine,solr-admin
+    reactome: mine,read
+    me: mine,solr-admin
+    ```
+
+31. Edit $HOME/.bashrc and add the following root environment variables:
+
+        export MYSQL_HOME="/usr/local/opt/mysql"
         export SOLR_HOME="/var/solr/data"
         export SOLR_CONF="/usr/local/solr/server/etc"
         export TOMCAT_HOME="/usr/share/tomcat8"
@@ -155,45 +212,83 @@ Build
     by Solr. The other variables are convenience settings used
     in subsequent steps.
 
-16. Refresh your environment:
+    _Note_: the directories might differ in your environment
+    depending on how you install the components.
 
-        . ~/.bashrc
+32. Refresh your environment:
 
-17. Make a staging directory, `$HOME/nursa_040118` for
+        . $HOME/.bashrc
+
+41. <a name="build-staging-step"></a>
+    Make a staging directory, `$HOME/nursa_040118` for
     this example.
 
-21. Obtain the curation snapshot MySQL database import file
-    from Guanming and place it in the staging area as
-    `$HOME/nursa_040118/nursa_040118.sql`
+42. `ssh` into the Reactome Nursa curation server and dump
+    the curation snapshot MySQL database import file:
 
-22. Install MySQL locally, if necessary, and grant all
-    access to your userid, `me` in this example.
+        mysqldump --user=me --password=mine \
+                  gk_central >curated_040118.sql
 
-23. Create the MySQL database:
+    Substitute the appropriate curation user and password for
+    this database.
 
-        mysql --user=me --password==mine
-        > CREATE DATABASE nursa_040118;
-        > exit;
+43. Transfer the snapshot to your local staging area from a
+    workstation console:
 
-24. Import the MySQL database:
+        scp -u me -p mine curation.our.org:curated_040118.sql \
+            $HOME/nursa_040118
 
-        mysql --user=me --password=mine nursa_040118 <nursa_040118.sql
+51. Create and import the slicing input MySQL database:
 
-    Be sure to include the `nursa_040118` database argument.
+        mysqladmin --user=me --password=mine \
+                   create database curated_040118
+        mysql --user=me --password=mine \
+              curated_040118 <curated_040118.sql
 
-31. Open a console on the `graph-importer` project and
+    Be sure to include the `curated_040118` database
+    argument.
+
+55. Modify `slicingTool/slicingTool.prop` with the following
+    settings:
+
+        dbHost=localhost
+        dbName=curated_040118
+        dbUser=me
+        dbPwd=mine
+        slicingDbHost=localhost
+        slicingDbUser=me
+        slicingDbPwd=mine
+        slicingDbPort=3306
+        slicingDbName=nursa_040118
+        isInDev=true
+        releaseDate=2018-04-01
+
+56. <a name="build-slicing-step"></a>
+    Run the slicing tool in Eclipse. This will take several
+    hours.
+
+    _Note_: it would be preferable to submit this job in
+    background from a console, but attempts to do so were
+    inexplicably unsuccessful.
+
+57. Delete the large slicing input database:
+
+        mysqladmin --user=me --password=mine \
+                   drop database curated_040118
+
+61. Open a console on the `graph-importer` project and
     build the graph database:
 
         ./setup-graph.sh -j -t nursa_040118 -u me -p mine \
                          -d target -e nursa_040118.graphdb
 
-32. Copy the new database to the standard Reactome graph
+62. Copy the new database to the standard Reactome graph
     database location:
 
         mkdir -p $NEO4J_DATA
         cp target/nursa_040118.graphdb $NEO4J_DATA
 
-33. Redirect the the Neo4j graph database to the standard
+63. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
 
         (cd $NEO4J_DATA; \
@@ -202,11 +297,38 @@ Build
         (cd $NEO4J_HOME/data/databases/; \
          rm -f graph.db; ln -s $NEO4J_DATA/graph.db)
 
-41. Populate the Solr `nursa` index as described in
-    the `nursa-indexer` README.
+64. Copy the interactors database:
+
+        scp curation.our.org:/usr/local/reactomes/curator/ContentService/interactors.db \
+            /usr/local/reactome/ContentService
+
+65. <a name="build-analysis-core"></a>
+    Make an `AnalysisTools/Core` Eclipse Java run configuration
+    with Main class `org.reactome.server.Main`, VM arguments
+    `-Xms2048M -Xmx5120M` and the following command arguments:
+
+        build -d nursa_040118 -u me -p mine \
+              -g /usr/local/reactome/interactors/interactors.db \
+              -o /usr/local/reactome/analysis/data/
+
+    Run this configuration rather than following the project
+    README to work around a Maven bug.
+
+71. Populate the Solr `reactome` index in the `search-indexer`
+    repository directory:
+
+        ./setup-solr.sh -c -g mine -m mine -p smtp.our.org -r me@our.org
+
+72. Populate the Solr `nursa` index as described in the
+    `nursa-indexer` README.
+
+73. Verify the application.
 
 81. <a name="bundle-release-steps"></a>
-    Bundle the Solr files:
+    Make a workstation staging directory `$HOME/nursa_040118` and
+    cd to that directory.
+
+82. Bundle the Solr files:
 
         tar czf solr-conf.tar.gz -LC $SOLR_CONF \
             jetty.xml realm.properties webdefault.xml
@@ -215,17 +337,17 @@ Build
     The `-L` option follows symbolic links. The Linux
     version of this option is `-h`.
 
-82. Bundle the webapps:
+83. Bundle the webapps:
     ```
     (cd $TOMCAT_HOME/webapps; ls \*.war) | \
     xargs tar czf webapps.tar.gz -C $TOMCAT_HOME/webapps
     ```
 
-83. Bundle the Neo4j graph database:
+84. Bundle the Neo4j graph database:
 
         tar czf graphdb.tar.gz -C $NEO4J_DATA nursa_040118.graphdb
 
-84. Bundle the remaining Reactome files:
+85. Bundle the remaining Reactome files:
 
         tar czf static.tar.gz -C $REACTOME_HOME \
             ContentService/interactors.db \
@@ -250,20 +372,19 @@ Deploy
 
 4. Copy the rpm to the target Linux server:
 
-       scp -i ~/.ssh/nursa-reactome-ec2.pem ~/Downloads/jdk-8u161-linux-x64.rpm \
-           me@my.compute.amazonaws.com:
+       scp $HOME/Downloads/jdk-8u161-linux-x64.rpm me@target.our.org:
 
 5. On the server, install the rpm:
 
-       sudo yum --nogpgcheck localinstall ~/jdk-8u161-linux-x64.rpm
+       sudo yum --nogpgcheck localinstall $HOME/jdk-8u161-linux-x64.rpm
 
-6. Add the following line to `~/.bashrc`:
+6. Add the following line to `$HOME/.bashrc`:
 
        export JAVA_HOME=/usr/java/default
 
 7. Refresh your environment:
 
-       . ~/.bashrc
+       . $HOME/.bashrc
 
 8. Install MySQL and tomcat:
 
@@ -278,12 +399,12 @@ Deploy
         /usr/libexec/mysql55/mysqladmin -u root password 'mine'
 
 12. Make a non-root MySQL user:
-
-        mysql --user=root --password=mine
-        mysql> CREATE USER 'me'@'localhost' IDENTIFIED BY 'mine';
-        mysql> GRANT ALL PRIVILEGES ON *.* TO 'me'@'localhost' IDENTIFIED BY 'mine' WITH GRANT OPTION;
-
-   Don't grant access to a host other than `localhost`.
+    ```
+    mysql --user=root --password=mine
+    mysql> CREATE USER 'me'@'localhost' IDENTIFIED BY 'mine';
+    mysql> GRANT ALL PRIVILEGES ON *.* TO 'me'@'localhost' IDENTIFIED BY 'mine' WITH GRANT OPTION;
+    ```
+    Don't grant access to a host other than `localhost`.
 
 21. Install Neo4j per the
     [Yum KnowledgeBase Article](https://neo4j.com/developer/kb/how-to-list-and-install-neo4j-versions-using-yum/).
@@ -295,7 +416,8 @@ Deploy
 
 23. Change the Neo4j password:
 
-        curl -H "Content-Type: application/json" -X POST -d '{"password":"mine"}'\
+        curl -H "Content-Type: application/json" \
+             -X POST -d '{"password":"mine"}' \
              -u neo4j:neo4j http://localhost:7474/user/neo4j/password
 
 24. Install Solr:
@@ -315,7 +437,7 @@ Deploy
         (cd /usr/local; ln -s reactomes/Reactome/production reactome)
         (cd /Users/reactome; ln -s /usr/local/reactome Reactome)
 
-27. Edit ~/.bashrc and add the following root environment variables:
+27. Edit $HOME/.bashrc and add the following root environment variables:
 
         export NEO4J_HOME="/var/lib/neo4j"
         export SOLR_HOME="/var/solr/data"
@@ -326,9 +448,10 @@ Deploy
 
 28. Refresh your environment:
 
-        . ~/.bashrc
+        . $HOME/.bashrc
 
-31. Make a transfer staging directory on the server:
+31. <a name="deploy-transfer-step"></a>
+    Make a transfer staging directory on the server:
 
         mkdir nursa_040118
         cd nursa_040118
@@ -337,11 +460,10 @@ Deploy
     tar files from your workstation to the server in your
     workstation console:
     ```
-    scp -i ~/.ssh/nursa-reactome-ec2.pem ~/nursa_040118/*.tar.gz \
-            me@my.compute.amazonaws.com:nursa_040118
+    scp $HOME/nursa_040118/*.tar.gz me@target.our.org:nursa_040118
     ```
 
-34. Stop the services:
+34. Stop the services in the server console:
 
         sudo service tomcat8 stop
         sudo service neo4j stop
@@ -377,8 +499,14 @@ Deploy
         (cd $NEO4J_HOME/data/databases; \
          sudo -u neo4j ln -s $NEO4J_DATA/graph.db)
 
-8. Restart the services:
+38. Restart the services:
 
         sudo service neo4j start
         sudo service solr start
         sudo service tomcat8 start
+
+Redeployment
+------------
+Update a previously deployed target AWS instance by starting
+with the Build [staging step](#build-staging-step) and the
+Deploy [transfer step](#deploy-transfer-step).
