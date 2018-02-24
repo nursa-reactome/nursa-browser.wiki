@@ -19,6 +19,8 @@ Note: For illustration purposes, we assume the following environment:
 
 * Eclipse IDE on a Mac OS development workstation
 
+* Nursa Reactome Portal database version 5
+
 * 04/01/2018 build date
 
 The instructions should be adapted as necessary to match your
@@ -165,16 +167,33 @@ Build
 15. Clone the `Reactome/CuratorTool` repository into your
     local workspace. `CuratorTool` is a large repository,
     but we will only use a small portion of it to set up
-    the `slicingTool` source reference in the next step.
+    the slicing tool in the next step.
 
-16. Create an Eclipse project from the `slicingTool`
-    directory. Set the Java build path Source to the
-    `CuratorTool/src` directory. Add all of the `slicingTool`
-    directory jar files to the build Libraries.
+    _Note_: this is a stop-gap measure until the `slicingTool`
+    project has a self-contained Maven build.  
 
-17. Create a `slicingTool` Eclipse Java run configuration with
+17. <a name="build_slicing_run"></a>
+    Create a `CuratorTool` Eclipse Java run configuration with
     main class `org.gk.slicing.SlicingEngine` and VM arguments
-    `-Xmx8G -Djava.awt.headless=true`.
+    `-Xmx8G -Djava.awt.headless=true`. Add the `slicingTool`
+    project to the run configuration classpath.
+
+18. Copy `slicingTool/slicingTool.prop.template` to
+    `slicingTool/slicingTool.prop` and modify it per the
+    file instructions with the following settings:
+
+        dbHost=localhost
+        dbUser=me
+        dbPwd=mine
+        slicingDbHost=localhost
+        slicingDbUser=me
+        slicingDbPwd=mine
+        slicingDbPort=3306
+        isInDev=true
+
+    The database names and release information will be
+    added in the [Build slicing](#build-slicing-step)
+    step below.
 
 21. Install MySQL locally, if necessary, and grant all
     access to your userid, `me` in this example.
@@ -190,7 +209,14 @@ Build
 
 23. Restart MySQL.
 
-24. Install Solr and create the file
+24. The slicing tool hard-codes the mysql executable location
+    to `/usr/local/mysql/bin/`. If, as is likely, your
+    workstation MySQL location differs, then create a link
+    accordingly:
+
+        (cd /usr/local; ln -s $MYSQL_HOME mysql)
+
+25. Install Solr and create the file
     `/usr/local/solr/server/etc/realm.properties` with the
     following content:
     ```
@@ -220,14 +246,14 @@ Build
         . $HOME/.bashrc
 
 41. <a name="build-staging-step"></a>
-    Make a staging directory, `$HOME/nursa_040118` for
+    Make a staging directory, `$HOME/nursa_v5` for
     this example.
 
-42. `ssh` into the Reactome Nursa curation server and dump
-    the curation snapshot MySQL database import file:
+42. `ssh` into the Reactome Nursa curation server and export
+    the curation snapshot database:
 
         mysqldump --user=me --password=mine \
-                  gk_central >curated_040118.sql
+                  gk_central >curated_v5.sql
 
     Substitute the appropriate curation user and password for
     this database.
@@ -235,64 +261,57 @@ Build
 43. Transfer the snapshot to your local staging area from a
     workstation console:
 
-        scp -u me -p mine curation.our.org:curated_040118.sql \
-            $HOME/nursa_040118
+        scp -u me -p mine curation.our.org:curated_v5.sql \
+            $HOME/nursa_v5
 
 51. Create and import the slicing input MySQL database:
 
         mysqladmin --user=me --password=mine \
-                   create database curated_040118
+                   create database curated_v5
         mysql --user=me --password=mine \
-              curated_040118 <curated_040118.sql
+              curated_v5 <$HOME/nursa_v5/curated_v5.sql
 
-    Be sure to include the `curated_040118` database
+    Be sure to include the `curated_v5` database
     argument.
 
-55. Modify `slicingTool/slicingTool.prop` with the following
+55. <a name="build-slicing-step"></a>
+    Modify `slicingTool/slicingTool.prop` with the following
     settings:
 
-        dbHost=localhost
-        dbName=curated_040118
-        dbUser=me
-        dbPwd=mine
-        slicingDbHost=localhost
-        slicingDbUser=me
-        slicingDbPwd=mine
-        slicingDbPort=3306
-        slicingDbName=nursa_040118
-        isInDev=true
+        dbName=curated_v5
+        slicingDbName=nursa_v5
         releaseDate=2018-04-01
+        lastReleaseDate=2018-01-01
 
-56. <a name="build-slicing-step"></a>
-    Run the slicing tool in Eclipse. This will take several
-    hours.
+    _Note_: the last release date is the date of the prior
+    curation snapshot. This is important to get right because
+    it determines which curation changes are applied.
 
-    _Note_: it would be preferable to submit this job in
-    background from a console, but attempts to do so were
-    inexplicably unsuccessful.
+56. Launch the `CurationTool` [Slicing run](#build_slicing_run)
+    configuration in Eclipse.
 
 57. Delete the large slicing input database:
 
         mysqladmin --user=me --password=mine \
-                   drop database curated_040118
+                   drop database curated_v5
 
 61. Open a console on the `graph-importer` project and
     build the graph database:
 
-        ./setup-graph.sh -j -t nursa_040118 -u me -p mine \
-                         -d target -e nursa_040118.graphdb
+        ./setup-graph.sh -j -t nursa_v5 -u me -p mine \
+                         -d target -e nursa.graphdb.5
 
 62. Copy the new database to the standard Reactome graph
     database location:
 
         mkdir -p $NEO4J_DATA
-        cp target/nursa_040118.graphdb $NEO4J_DATA
+        cp target/nursa.graphdb.5 $NEO4J_DATA
 
 63. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
 
         (cd $NEO4J_DATA; \
-         ln -s nursa_040118.graphdb nursa.graphdb)
+         ln -s nursa.graphdb.5 nursa.graphdb)
          ln -s graph.db nursa.graphdb)
         (cd $NEO4J_HOME/data/databases/; \
          rm -f graph.db; ln -s $NEO4J_DATA/graph.db)
@@ -307,7 +326,7 @@ Build
     with Main class `org.reactome.server.Main`, VM arguments
     `-Xms2048M -Xmx5120M` and the following command arguments:
 
-        build -d nursa_040118 -u me -p mine \
+        build -d nursa_v5 -u me -p mine \
               -g /usr/local/reactome/interactors/interactors.db \
               -o /usr/local/reactome/analysis/data/
 
@@ -325,7 +344,7 @@ Build
 73. Verify the application.
 
 81. <a name="bundle-release-steps"></a>
-    Make a workstation staging directory `$HOME/nursa_040118` and
+    Make a workstation staging directory `$HOME/nursa_v5` and
     cd to that directory.
 
 82. Bundle the Solr files:
@@ -345,13 +364,13 @@ Build
 
 84. Bundle the Neo4j graph database:
 
-        tar czf graphdb.tar.gz -C $NEO4J_DATA nursa_040118.graphdb
+        tar czf graphdb.tar.gz -C $NEO4J_DATA nursa.graphdb.5
 
 85. Bundle the remaining Reactome files:
 
         tar czf static.tar.gz -C $REACTOME_HOME \
             ContentService/interactors.db \
-            download/nursa_040118 \
+            download/nursa_v5 \
             AnalysisService/input/analysis.bin \
             GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
             nursa
@@ -453,14 +472,14 @@ Deploy
 31. <a name="deploy-transfer-step"></a>
     Make a transfer staging directory on the server:
 
-        mkdir nursa_040118
-        cd nursa_040118
+        mkdir nursa_v5
+        cd nursa_v5
 
 32. Copy the Build [release bundle](#bundle-release-steps)
     tar files from your workstation to the server in your
     workstation console:
     ```
-    scp $HOME/nursa_040118/*.tar.gz me@target.our.org:nursa_040118
+    scp $HOME/nursa_v5/*.tar.gz me@target.our.org:nursa_v5
     ```
 
 34. Stop the services in the server console:
@@ -480,7 +499,7 @@ Deploy
 36. Enable the Reactome static content:
 
         (cd $REACTOME_HOME/download; \
-         ln -s nursa_040118 nursa; \
+         ln -s nursa_v5 nursa; \
          ln -s current nursa)
         sudo chown -R tomcat:tomcat $REACTOME_HOME/*
         (cd $REACTOME_HOME; \
@@ -494,7 +513,7 @@ Deploy
 
         (cd $NEO4J_DATA; \
          sudo chown -R neo4j:neo4j .; \
-         ln -s nursa_040118.graphdb nursa.graphdb; \
+         ln -s nursa.graphdb.5 nursa.graphdb; \
          ln -s nursa.graphdb graph.db)
         (cd $NEO4J_HOME/data/databases; \
          sudo -u neo4j ln -s $NEO4J_DATA/graph.db)
