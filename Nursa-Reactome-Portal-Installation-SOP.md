@@ -267,7 +267,7 @@ Build
 51. Create and import the slicing input MySQL database:
 
         mysqladmin --user=me --password=mine \
-                   create database curated_v5
+                   create curated_v5
         mysql --user=me --password=mine \
               curated_v5 <$HOME/nursa_v5/curated_v5.sql
 
