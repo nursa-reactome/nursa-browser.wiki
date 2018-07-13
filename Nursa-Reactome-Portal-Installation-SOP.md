@@ -316,9 +316,9 @@ Build
         (cd $NEO4J_HOME/data/databases/; \
          rm -f graph.db; ln -s $NEO4J_DATA/graph.db)
 
-64. Copy the interactors database:
+64. Copy the interactors database from the release server:
 
-        scp curation.our.org:/usr/local/reactomes/curator/ContentService/interactors.db \
+        scp release.our.org:/usr/local/reactomes/Reactome/production/ContentService/interactors.db \
             /usr/local/reactome/ContentService
 
 65. <a name="build-analysis-core"></a>
