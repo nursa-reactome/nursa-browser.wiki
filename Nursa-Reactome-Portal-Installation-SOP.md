@@ -305,14 +305,14 @@ Build
     database location:
 
         mkdir -p $NEO4J_DATA
-        cp target/nursa.graphdb.5 $NEO4J_DATA
+        cp -R target/nursa.graphdb.5 $NEO4J_DATA
 
 63. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
 
         (cd $NEO4J_DATA; \
-         ln -s nursa.graphdb.5 nursa.graphdb)
-         ln -s graph.db nursa.graphdb)
+         rm -f nursa.graphdb; ln -s nursa.graphdb.5 nursa.graphdb)
+         rm -f nursa.graphdb; ln -s graph.db nursa.graphdb)
         (cd $NEO4J_HOME/data/databases/; \
          rm -f graph.db; ln -s $NEO4J_DATA/graph.db)
 
