@@ -174,8 +174,8 @@ Build
 
 17. <a name="build_slicing_run"></a>
     Create a `CuratorTool` Eclipse Java run configuration with
-    main class `org.gk.slicing.SlicingEngine` and VM arguments
-    `-Xmx8G -Djava.awt.headless=true`. Add the `slicingTool`
+    main class `org.gk.slicing.SlicingEngine` and VM argument
+    `-Xmx8G`. Add the `slicingTool`
     project to the run configuration classpath.
 
 18. Copy `slicingTool/slicingTool.prop.template` to
