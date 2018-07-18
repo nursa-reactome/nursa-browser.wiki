@@ -301,6 +301,9 @@ Build
         echo '9006931 Signaling by Nuclear Receptors' | \
              cat - reactome_topics.txt >nursa_topics.txt
 
+    where `9006931` is the NR signaling pathway DB_ID shown
+    in the Curator Tool (change if necessary).
+
 55. <a name="build-slicing-step"></a>
     Modify `slicingTool/slicingTool.prop` with the following
     settings:
