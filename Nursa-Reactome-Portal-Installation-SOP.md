@@ -253,7 +253,8 @@ Build
     the curation snapshot database:
 
         mysqldump --user=me --password=mine \
-                  gk_central >curated_v5.sql
+                  gk_central >gk_central.sql
+        gzip gk_central.sql
 
     Substitute the appropriate curation user and password for
     this database.
@@ -261,24 +262,50 @@ Build
 43. Transfer the snapshot to your local staging area from a
     workstation console:
 
-        scp -u me -p mine curation.our.org:curated_v5.sql \
+        scp -u me -p mine curation.our.org:gk_central.sql.gz \
             $HOME/nursa_v5
+        gunzip $HOME/nursa_v5/gk_central.sql.gz
 
 51. Create and import the slicing input MySQL database:
 
         mysqladmin --user=me --password=mine \
-                   create curated_v5
+                   create gk_central
         mysql --user=me --password=mine \
-              curated_v5 <$HOME/nursa_v5/curated_v5.sql
+              gk_central <$HOME/nursa_v5/gk_central.sql
 
-    Be sure to include the `curated_v5` database
+    Be sure to include the `gk_central` database
     argument.
+
+56. Release the Nursa pathway in the CuratorTool as follows:
+
+    * Open the CuratorTool
+    * Create a new project
+    * Synchronize with the local `gk_central` database
+    * Open the Database Browser Schema view
+    * Select `Pathway`
+    * Search for _displayName `Signaling by Nuclear Receptors`
+    * Check out that instance
+    * Switch to the main CuratorTool window
+    * Select `Pathway`
+    * Double-click on `Signaling by Nuclear Receptors` to open the edit property panel
+    * Change the _doRelease flag to `false` and answer yes in the propagation pop-up
+    * Change the _doRelease flag to `true` and answer yes in the propagation pop-up
+    * Select Database > Check In
+
+57. Download the pathway topics to `$HOME/nursa_v5/reactome_topics.txt`.
+    Ask a curator for the location of the topics file for the target Reactome
+    release.
+
+58. Prepend the top-level Nursa pathway:
+
+        echo '9006931 Signaling by Nuclear Receptors' | \
+             cat - reactome_topics.txt >nursa_topics.txt
 
 55. <a name="build-slicing-step"></a>
     Modify `slicingTool/slicingTool.prop` with the following
     settings:
 
-        dbName=curated_v5
+        dbName=gk_central
         slicingDbName=nursa_v5
         releaseDate=2018-04-01
         lastReleaseDate=2018-01-01
