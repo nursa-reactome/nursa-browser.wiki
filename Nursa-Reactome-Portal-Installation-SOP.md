@@ -308,8 +308,12 @@ Build
     Modify `slicingTool/slicingTool.prop` with the following
     settings:
 
+        dbHost=localhost
         dbName=gk_central
+        dbUser=me
+        dbPwd=mine
         slicingDbName=nursa_v5
+        releaseTopicsFileName=nursa_topics.txt
         releaseDate=2018-04-01
         lastReleaseDate=2018-01-01
 
