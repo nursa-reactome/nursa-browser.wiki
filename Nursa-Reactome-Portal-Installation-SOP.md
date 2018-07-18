@@ -13,7 +13,7 @@ Note: For illustration purposes, we assume the following environment:
 
 * User `me`, group `us`, password `mine` at host `our.org`
 
-* Curation slicing input server `curation.our.org`
+* Curation server `curation.our.org`
 
 * CentOS-like Linux deployment server `target.our.org`
 
