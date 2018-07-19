@@ -41,10 +41,11 @@ Build
    directly to build the Nursa Reactome Portal is forked
    whether or not it is modified.
 
-   The Nursa Reactome projects are tagged with a `nursa-v`_version_
-   release when a new Nursa Reactome portal is released, where
-   *version* is the Nursa portal release version, e.g. `nursa-v4`.
-   (This convention began with the fourth Nursa portal release).
+   The Nursa Reactome projects are tagged for traceability with
+   a `nursa-v`_version_ release when a new Nursa Reactome portal
+   is released, where *version* is the Nursa portal release
+   version, e.g. `nursa-v4`. (This convention began with the
+   fourth Nursa portal release).
 
 2. Review the project README files on GitHub. Instructions
    in the README files forked from the Reactome GithHub repository
