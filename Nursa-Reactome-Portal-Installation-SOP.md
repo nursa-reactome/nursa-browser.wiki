@@ -44,7 +44,7 @@ Build
    The Nursa Reactome projects are tagged for traceability with
    a `nursa-v`_version_ release when a new Nursa Reactome portal
    is released, where *version* is the Nursa portal release
-   version, e.g. `nursa-v4`. (This convention began with the
+   version, e.g. `nursa-v5`. (This convention began with the
    fourth Nursa portal release).
 
 2. Review the project README files on GitHub. Instructions
@@ -249,7 +249,7 @@ Build
         . $HOME/.bashrc
 
 41. <a name="build-staging-step"></a>
-    Make a staging directory, `$HOME/nursa_v5` for
+    Make a staging directory, `$HOME/nursa_5` for
     this example.
 
 42. `ssh` into the Reactome Nursa curation server and export
@@ -266,15 +266,15 @@ Build
     workstation console:
 
         scp -u me -p mine curation.our.org:gk_central.sql.gz \
-            $HOME/nursa_v5
-        gunzip $HOME/nursa_v5/gk_central.sql.gz
+            $HOME/nursa_5
+        gunzip $HOME/nursa_5/gk_central.sql.gz
 
 51. Create and import the slicing input MySQL database:
 
         mysqladmin --user=me --password=mine \
                    create gk_central
         mysql --user=me --password=mine \
-              gk_central <$HOME/nursa_v5/gk_central.sql
+              gk_central <$HOME/nursa_5/gk_central.sql
 
     Be sure to include the `gk_central` database
     argument.
@@ -295,7 +295,7 @@ Build
     * Change the _doRelease flag to `true` and answer yes in the propagation pop-up
     * Select Database > Check In
 
-57. Download the pathway topics to `$HOME/nursa_v5/reactome_topics.txt`.
+57. Download the pathway topics to `$HOME/nursa_5/reactome_topics.txt`.
     Ask a curator for the location of the topics file for the target Reactome
     release.
 
@@ -315,7 +315,7 @@ Build
         dbName=gk_central
         dbUser=me
         dbPwd=mine
-        slicingDbName=nursa_v5
+        slicingDbName=nursa_5
         releaseTopicsFileName=nursa_topics.txt
         releaseDate=2018-04-01
         lastReleaseDate=2018-01-01
@@ -327,16 +327,11 @@ Build
 56. Launch the `CurationTool` [Slicing run](#build_slicing_run)
     configuration in Eclipse.
 
-57. Delete the large slicing input database:
-
-        mysqladmin --user=me --password=mine \
-                   drop database curated_v5
-
 61. Open a console on the `graph-importer` project and
     build the graph database:
 
-        ./setup-graph.sh -j -t nursa_v5 -u me -p mine \
-                         -d target -e nursa.graphdb.5
+        ./setup-graph.sh -j -t nursa_5 -u me -p mine \
+                         -d target -e nursa.graphdb.v5
 
 62. Copy the new database to the standard Reactome graph
     database location:
@@ -363,7 +358,7 @@ Build
     with Main class `org.reactome.server.Main`, VM arguments
     `-Xms2048M -Xmx5120M` and the following command arguments:
 
-        build -d nursa_v5 -u me -p mine \
+        build -d nursa_5 -u me -p mine \
               -g /usr/local/reactome/interactors/interactors.db \
               -o /usr/local/reactome/analysis/data/
 
@@ -381,7 +376,7 @@ Build
 73. Verify the application.
 
 81. <a name="bundle-release-steps"></a>
-    Make a workstation staging directory `$HOME/nursa_v5` and
+    Make a workstation staging directory `$HOME/nursa_5` and
     cd to that directory.
 
 82. Bundle the Solr files:
@@ -407,7 +402,7 @@ Build
 
         tar czf static.tar.gz -C $REACTOME_HOME \
             ContentService/interactors.db \
-            download/nursa_v5 \
+            download/nursa_5 \
             AnalysisService/input/analysis.bin \
             GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
             nursa
@@ -509,14 +504,14 @@ Deploy
 31. <a name="deploy-transfer-step"></a>
     Make a transfer staging directory on the server:
 
-        mkdir nursa_v5
-        cd nursa_v5
+        mkdir nursa_5
+        cd nursa_5
 
 32. Copy the Build [release bundle](#bundle-release-steps)
     tar files from your workstation to the server in your
     workstation console:
     ```
-    scp $HOME/nursa_v5/*.tar.gz me@target.our.org:nursa_v5
+    scp $HOME/nursa_5/*.tar.gz me@target.our.org:nursa_5
     ```
 
 34. Stop the services in the server console:
@@ -536,7 +531,7 @@ Deploy
 36. Enable the Reactome static content:
 
         (cd $REACTOME_HOME/download; \
-         ln -s nursa_v5 nursa; \
+         ln -s nursa_5 nursa; \
          ln -s current nursa)
         sudo chown -R tomcat:tomcat $REACTOME_HOME/*
         (cd $REACTOME_HOME; \
