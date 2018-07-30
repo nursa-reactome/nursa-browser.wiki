@@ -19,6 +19,8 @@ Note: For illustration purposes, we assume the following environment:
 
 * Eclipse IDE on a Mac OS development workstation
 
+* Slice database version 55
+
 * Nursa Reactome Portal database version 5
 
 * 04/01/2018 build date
@@ -354,16 +356,15 @@ Build
             /usr/local/reactome/ContentService
 
 65. <a name="build-analysis-core"></a>
-    Make an `analysis-core` Eclipse Java run configuration
-    with Main class `org.reactome.server.Main` and the
-    following command arguments:
+    Copy the analysis database:
 
-        build -d nursa_5 -u me -p mine \
-              -g /usr/local/reactome/interactors/interactors.db \
-              -o /usr/local/reactome/analysis/data/
+        scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin $HOME/nursa_5
+        (cd /usr/local/reactomes/Reactome/production/AnalysisService/input; \
+         cp $HOME/nursa_5/analysis_v55.bin .; rm analysis.bin; ln -s analysis_v55.bin analysis.bin)
 
-    Run this configuration rather than following the project
-    README to work around a Maven bug.
+    Copy the existing analysis intermediate file rather than following
+    the `analysis-core` project README in order to work around various
+    problems, e.g. a Maven single-jar generator bug.
 
 71. Populate the Solr `reactome` index in the `search-indexer`
     repository directory:
