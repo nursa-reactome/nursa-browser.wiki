@@ -54,7 +54,7 @@ Build
 
    _Note_: README instructions which specify running a
    jar file with embedded dependencies,
-   e.g. `AnalysisTools/Core`, are faulty due to a Maven
+   e.g. `analysis-core`, are faulty due to a Maven
    bug. Use an Eclipse run configuration instead as shown,
    e.g., in the [Analysis Core Build](#build-analysis-core)
    step below.
@@ -91,8 +91,8 @@ Build
         (cd search-indexer; mvn clean package -U)
         (cd nursa-model; mvn clean install -U)
         (cd nursa-service; mvn clean package -U -P development,solr,nursa)
-        (cd AnalysisTools/Core; mvn clean install -U)
-        (cd AnalysisTools/Service; mvn clean package -U -P analysis-service)
+        (cd analysis-core; mvn clean install -U)
+        (cd analysis-service; mvn clean package -U -P analysis-service)
         (cd gsea-model; mvn clean install -U)
         (cd gsea-service; mvn clean package -U -P gsea)
         (cd widgets; mvn clean install -U)
@@ -122,9 +122,9 @@ Build
       other Reactome projects, but there is no plan to do so
       in the near future.
 
-    * The Nursa Reactome `AnalysisTools` fork has `Core`
-      modifications which are conveniences unmerged with
-      the base Reactome repository.
+    * The Nursa Reactome `analysis-core` fork has modifications
+      which are conveniences unmerged with the base Reactome
+      repository.
 
     * The `slicingTool` fork includes a `topics.txt` file
       tailored for the Nursa Reactome portal.
@@ -354,9 +354,9 @@ Build
             /usr/local/reactome/ContentService
 
 65. <a name="build-analysis-core"></a>
-    Make an `AnalysisTools/Core` Eclipse Java run configuration
-    with Main class `org.reactome.server.Main`, VM arguments
-    `-Xms2048M -Xmx5120M` and the following command arguments:
+    Make an `analysis-core` Eclipse Java run configuration
+    with Main class `org.reactome.server.Main` and the
+    following command arguments:
 
         build -d nursa_5 -u me -p mine \
               -g /usr/local/reactome/interactors/interactors.db \
