@@ -81,12 +81,20 @@
           <psicquic.resources.cache.cron>0 */59 * * * *</psicquic.resources.cache.cron>
            -->
  
-         <!-- PPTX Exporter -->
+          <!-- PPTX Exporter -->
           <diagram.json.folder>/usr/local/reactome/diagram/static</diagram.json.folder>
           <diagram.exporter.temp.folder>/usr/local/reactome/diagram/exporter</diagram.exporter.temp.folder>
 
           <!-- AOP: Do not enable. -->
           <aop.enabled>false</aop.enabled>
+          
+          <!-- Undocumented but required content-service build properties. -->
+          <ehld.folder>
+              /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld
+          </ehld.folder>
+          <svg.summary.file>
+              /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld/svgsummary.txt
+          </svg.summary.file>
       </properties>
     </profile>
     <profile>
