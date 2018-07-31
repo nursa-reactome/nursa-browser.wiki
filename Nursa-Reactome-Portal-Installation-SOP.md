@@ -251,14 +251,12 @@ Build
         . $HOME/.bashrc
 
 41. <a name="build-staging-step"></a>
-    Make a staging directory, `$HOME/nursa_5` for
-    this example.
+    Make a staging directory, `$HOME/nursa_5` for this example.
 
 42. `ssh` into the Reactome Nursa curation server and export
     the curation snapshot database:
 
-        mysqldump --user=me --password=mine \
-                  gk_central >gk_central.sql
+        mysqldump --user=me --password=mine gk_central >gk_central.sql
         gzip gk_central.sql
 
     Substitute the appropriate curation user and password for
@@ -273,15 +271,19 @@ Build
 
 51. Create and import the slicing input MySQL database:
 
-        mysqladmin --user=me --password=mine \
-                   create gk_central
+        mysqladmin --user=me --password=mine create gk_central
         mysql --user=me --password=mine \
               gk_central <$HOME/nursa_5/gk_central.sql
 
     Be sure to include the `gk_central` database
     argument.
 
-56. Release the Nursa pathway in the CuratorTool as follows:
+52. Delete the `gk_central` SQL from the staging area, since it
+    is no longer used:
+
+        rm $HOME/nursa_5/gk_central.sql
+
+53. Release the Nursa pathway in the CuratorTool as follows:
 
     * Open the CuratorTool
     * Create a new project
@@ -297,11 +299,11 @@ Build
     * Change the _doRelease flag to `true` and answer yes in the propagation pop-up
     * Select Database > Check In
 
-57. Download the pathway topics to `$HOME/nursa_5/reactome_topics.txt`.
+54. Download the pathway topics to `$HOME/nursa_5/reactome_topics.txt`.
     Ask a curator for the location of the topics file for the target Reactome
     release.
 
-58. Prepend the top-level Nursa pathway:
+55. Prepend the top-level Nursa pathway:
 
         echo '9006931 Signaling by Nuclear Receptors' | \
              cat - reactome_topics.txt >nursa_topics.txt
@@ -309,7 +311,7 @@ Build
     where `9006931` is the NR signaling pathway DB_ID shown
     in the Curator Tool (change if necessary).
 
-55. <a name="build-slicing-step"></a>
+56. <a name="build-slicing-step"></a>
     Modify `slicingTool/slicingTool.prop` with the following
     settings:
 
@@ -326,7 +328,7 @@ Build
     curation snapshot. This is important to get right because
     it determines which curation changes are applied.
 
-56. Launch the `CurationTool` [Slicing run](#build_slicing_run)
+57. Launch the `CurationTool` [Slicing run](#build_slicing_run)
     configuration in Eclipse.
 
 61. Open a console on the `graph-importer` project and
@@ -380,8 +382,7 @@ Build
 73. Verify the application.
 
 81. <a name="bundle-release-steps"></a>
-    Make a workstation staging directory `$HOME/nursa_5` and
-    cd to that directory.
+    cd to the workstation staging directory `$HOME/nursa_5`.
 
 82. Bundle the Solr files:
 
