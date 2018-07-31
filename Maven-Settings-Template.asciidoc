@@ -1,4 +1,14 @@
 ```
+<!--
+   This is a sample $HOME/.m2/settings.xml Reactome build configuration file.
+   It is culled from various Reactome projects and should be tailored for your
+   environment.
+ 
+   Note: This file is current as of July 2018. The settings defined by the
+   various Reactome projects are highly volatile across Reactome releases
+   and change without notice. Changes are usually manifested as obscure
+   run-time errors that refer indirectly to a setting defined here.
+ -->
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
@@ -85,7 +95,7 @@
         -->
       <properties>
           <!-- Interactor custom folder -->
-          <tuples.uploaded.files.folder>/usr/local/reactome/interactors/tuple</tuples.uploaded.files.folder>
+          <tuples.custom.folder>/usr/local/reactome/ContentService/custom</tuples.custom.folder>
 
           <!--
            The psicquic cron is not enabled for the Nursa Reactome portal
