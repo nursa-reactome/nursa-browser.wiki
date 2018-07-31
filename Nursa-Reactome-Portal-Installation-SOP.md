@@ -371,18 +371,20 @@ Build
     the `analysis-core` project README in order to work around various
     problems, e.g. a Maven single-jar generator bug.
 
-65. ssh into the release site and tar the ehld files:
+65. ssh into the release site and tar the EHLD and interactors static files:
 
         ssh release.our.org
-        tar czf ehld.tar.gz -C /usr/local/reactomes/Reactome/production/Website/static/download/55 ehld
+        tar czf static.tar.gz \
+          -C /usr/local/reactomes/Reactome/production/Website/static/download/55 \
+          ehld interactors
         exit
 
-66. Copy the EHLD files:
+66. Copy the static files in your local terminal:
 
-        scp release.our.org:ehld.tar.gz $HOME/nursa_5
+        scp release.our.org:static.tar.gz $HOME/nursa_5
         mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
         (cd /usr/local/reactomes/Reactome/production/Website/static/download/55; \
-         tar xf $HOME/nursa_5/ehld.tar.gz; cd ..; rm current; ln -s 55 current)
+         tar xf $HOME/nursa_5/static.tar.gz; cd ..; rm current; ln -s 55 current)
 
 71. Populate the Solr `reactome` index in the `search-indexer`
     repository directory:
