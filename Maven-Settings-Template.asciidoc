@@ -77,10 +77,11 @@
        must be defined in either the content or the content-service profile. These
        properties sometimes change without warning in the Reactome builds and are
        typically undocumented. Appropriate property values can usually be ascertained
-       by examining the standard Reactome release server deployment file at the
+       by examining the standard Reactome release server deployment
        /var/lib/tomcat7/webapps/ContentService/WEB-INF files web.xml and
-       mvc-dispatcher-servlet.xml. If a property is missing in the local content-service,
-       it will usually result in a server start circular dependency error. Happy hunting!
+       mvc-dispatcher-servlet.xml. If a property is missing in the local
+       content-service, it will usually result in a server start circular dependency
+       error. Happy hunting!
         -->
       <properties>
           <!-- Interactor custom folder -->
