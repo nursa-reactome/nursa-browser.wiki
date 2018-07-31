@@ -16,8 +16,8 @@
       <id>production</id>
       <properties>
           <!-- Production passwords -->
-          <neo4j.password>ChangeMe!</neo4j.password>
-          <solr.password>ChangeMe!</solr.password>
+          <neo4j.password>mine</neo4j.password>
+          <solr.password>mine</solr.password>
       </properties>
     </profile>
     <profile>
@@ -65,6 +65,7 @@
           <mail.enable.auth>false</mail.enable.auth>
           <mail.error.dest>nobody@test.com</mail.error.dest>
           <mail.support.dest>nobody@test.com</mail.support.dest>
+          <mail.to>me@us.org</mail.to>
 
           <!-- Reactome Server to query header and footer -->
           <template.server>http://reactomedev.oicr.on.ca/</template.server>
