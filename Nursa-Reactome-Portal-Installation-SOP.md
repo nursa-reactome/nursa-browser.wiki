@@ -155,19 +155,9 @@ Build
     Prepare the Reactome home directory:
 
         (cd /usr/local; ln -s reactomes/Reactome/production reactome)
-        (cd /usr/local/reactome; \
-         mkdir -p download/current/fireworks; \
-         mkdir -p download/current/diagram; \
-         ln -s download/current/fireworks; \
-         ln -s download/current/diagram)
 
     `/usr/local/reactome` can be reset to point to different
     locations for development flexibility.
-
-    The standard Reactome static content location tends to
-    change across releases, so the `fireworks` and `diagram`
-    symbolic links define a stable location for Maven profiles
-    to generate Reactome project properties files.
 
 15. Clone the `Reactome/CuratorTool` repository into your
     local workspace. `CuratorTool` is a large repository,
@@ -383,8 +373,8 @@ Build
 
         scp release.our.org:static.tar.gz $HOME/nursa_5
         mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
-        (cd /usr/local/reactomes/Reactome/production/Website/static/download/55; \
-         tar xf $HOME/nursa_5/static.tar.gz; cd ..; rm current; ln -s 55 current)
+        (cd /usr/local/reactomes/Reactome/production/Website/static/download; \
+         tar xf $HOME/nursa_5/static.tar.gz -C 55; rm -f current; ln -s 55 current)
 
 71. Populate the Solr `reactome` index in the `search-indexer`
     repository directory:
@@ -554,9 +544,6 @@ Deploy
         (cd $REACTOME_HOME/Website/static/download; \
          rm -f current;  ln -s 55 current)
         sudo chown -R tomcat:tomcat $REACTOME_HOME/*
-
-    The static content links are described in the Build
-    [Reactome home step](#static_content_links).
 
 37. Enable the Neo4j database:
 
