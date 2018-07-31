@@ -376,7 +376,7 @@ Build
         ssh release.our.org
         tar czf static.tar.gz \
           -C /usr/local/reactomes/Reactome/production/Website/static/download/55 \
-          ehld interactors
+          ehld interactors fireworks diagram
         exit
 
 66. Copy the static files in your local terminal:
@@ -514,7 +514,7 @@ Deploy
         export SOLR_HOME="/var/solr/data"
         export SOLR_CONF="/opt/solr/server/etc"
         export TOMCAT_HOME="/usr/share/tomcat8"
-        export REACTOME_HOME="/usr/local/reactome"
+        export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
         export NEO4J_DATA="$REACTOME_HOME/GraphDB"
 
 28. Refresh your environment:
@@ -546,17 +546,14 @@ Deploy
         sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
         sudo -u solr tar xf solr-data.tar.gz -C $SOLR_HOME
         sudo -u tomcat tar xf webapps.tar.gz -C $TOMCAT_HOME/webapps
-        tar xf static.tar.gz -C $REACTOME_HOME
+        mkdir -p $REACTOME_HOME/Website/static/download/55
+        tar xf static.tar.gz -C $REACTOME_HOME/Website/static/download/55
 
 36. Enable the Reactome static content:
 
-        (cd $REACTOME_HOME/download; \
-         ln -s nursa_5 nursa; \
-         ln -s current nursa)
+        (cd $REACTOME_HOME/Website/static/download; \
+         rm -f current;  ln -s 55 current)
         sudo chown -R tomcat:tomcat $REACTOME_HOME/*
-        (cd $REACTOME_HOME; \
-         ln -s download/current/fireworks; \
-         ln -s download/current/diagram)
 
     The static content links are described in the Build
     [Reactome home step](#static_content_links).
