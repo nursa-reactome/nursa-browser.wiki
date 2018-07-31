@@ -25,8 +25,12 @@ Note: For illustration purposes, we assume the following environment:
 
 * 04/01/2018 build date
 
-The instructions should be adapted as necessary to match your
-environment.
+The instructions should be adapted as necessary to match your environment.
+
+*Note*: the base Reactome build process is complicated, idiosyncratic and
+changeable. There is no guide like this for the base Reactome product and
+no consolidated list of changes to the base Reactome build process.
+These instructions are current as of July 2018.
 
 Build
 -----
