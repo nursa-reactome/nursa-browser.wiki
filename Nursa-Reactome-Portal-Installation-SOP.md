@@ -343,7 +343,7 @@ Build
 
         (cd $NEO4J_DATA; \
          rm -f nursa.graphdb; ln -s nursa.graphdb.5 nursa.graphdb)
-         rm -f nursa.graphdb; ln -s graph.db nursa.graphdb)
+         rm -f graph.db; ln -s nursa.graphdb graph.db)
         (cd $NEO4J_HOME/data/databases/; \
          rm -f graph.db; ln -s $NEO4J_DATA/graph.db)
 
@@ -496,12 +496,6 @@ Deploy
         sudo chmod a+w /usr/local
         mkdir -p /usr/local/reactomes/Reactome/production/GraphDB
         sudo chown me:us /Users/reactome
-
-26. For consistency and flexibility, consolidate the Reactome locations
-    in `usr/local/reactome`:
-
-        (cd /usr/local; ln -s reactomes/Reactome/production reactome)
-        (cd /Users/reactome; ln -s /usr/local/reactome Reactome)
 
 27. Edit $HOME/.bashrc and add the following root environment variables:
 
