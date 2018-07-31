@@ -19,6 +19,8 @@ Note: For illustration purposes, we assume the following environment:
 
 * Eclipse IDE on a Mac OS development workstation
 
+* Local GitHub `nursa-reactome` repository location `$HOME/path/to/nursa-reactome`
+
 * Slice database version 55
 
 * Nursa Reactome Portal database version 5
@@ -216,14 +218,22 @@ Build
 
         (cd /usr/local; ln -s $MYSQL_HOME mysql)
 
-25. Install Solr and create the file
-    `/usr/local/solr/server/etc/realm.properties` with the
-    following content:
+25. Install Solr and create the file `$SOLR_HOME/etc/realm.properties`
+    with the following content:
     ```
     admin: mine,solr-admin
     reactome: mine,read
     me: mine,solr-admin
     ```
+26. Link the Solr configuration to the local `search-indexer` installation:
+
+        ln -s \
+           $HOME/path/to/nursa-reactome/nursa-reactome/search-indexer/solr-conf \
+           $SOLR_HOME/reactome/conf
+
+    This redirection obviates the need for the search-indexer
+    [Updating Solr configuration](https://github.com/nursa-reactome/search-indexer#updating-solr-configuration-files)
+    step, which doesn't work on a local workstation build.
 
 31. Edit $HOME/.bashrc and add the following root environment variables:
 
