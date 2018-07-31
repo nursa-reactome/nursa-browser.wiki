@@ -225,11 +225,13 @@ Build
     reactome: mine,read
     me: mine,solr-admin
     ```
-26. Link the Solr configuration to the local `search-indexer` installation:
 
-        ln -s \
-           $HOME/path/to/nursa-reactome/nursa-reactome/search-indexer/solr-conf \
-           $SOLR_HOME/reactome/conf
+26. Link the Solr configuration to the local `search-indexer` installation:
+    ```
+    mkdir -p $SOLR_HOME/reactome
+    ln -s $HOME/path/to/nursa-reactome/search-indexer/solr-conf \
+          $SOLR_HOME/reactome/conf
+    ```
 
     This redirection obviates the need for the search-indexer
     [Updating Solr configuration](https://github.com/nursa-reactome/search-indexer#updating-solr-configuration-files)
