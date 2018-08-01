@@ -394,15 +394,24 @@ Build
         (cd /usr/local/reactomes/Reactome/production/Website/static/download; \
          tar xf $HOME/nursa_5/static.tar.gz -C 55; rm -f current; ln -s 55 current)
 
-71. Populate the Solr `reactome` index in the `search-indexer`
-    repository directory:
+71. Make an Eclipse Java run configuration on the `search-indexer`
+    `org.reactome.server.tools.indexer.Main` class with arguments:
 
-        ./setup-solr.sh -c -g mine -m mine -p smtp.our.org -r me@our.org
+        -g mine -m mine -p smtp.our.org -r me@our.org -h /usr/local/reactome/interactors/interactors.db
 
-72. Populate the Solr `nursa` index as described in the
-    `nursa-indexer` README.
+    This configuration runs the indexer directly rather than using the
+    `setup-solr.sh` script, which does not support a local workstation environment.
 
-73. Verify the application.
+72. Set the Eclipse Preferences Run/Debug Console buffer size to a reasonable
+    size, say 100,000, since the `search-indexer` execution will unintentionally
+    eat up the buffer with a status that doesn't run as expected in an Eclipse
+    console window.
+
+73. Launch the Eclipse `search-indexer` run configuration to build the index.
+
+74. Populate the Solr `nursa` index as described in the `nursa-indexer` README.
+
+75. Verify the application.
 
 81. <a name="bundle-release-steps"></a>
     cd to the workstation staging directory `$HOME/nursa_5`.
