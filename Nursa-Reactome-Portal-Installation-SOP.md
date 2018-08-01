@@ -84,6 +84,10 @@ Build
    )
    in this wiki. The profiles defined in that template are used
    in the example Maven builds below.
+    
+    *Note*: the profile properties often change with new releases and
+    the project README documentation usually lags the changes.
+    See the template for more information.
 
 11. Build and install the GSEA jar file as described in the
     `gsea-desktop` project README. This file is a prerequisite
