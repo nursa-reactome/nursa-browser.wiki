@@ -3,7 +3,7 @@ Introduction
 This SOP describes the steps to build and deploy the Nursa Reactome
 Portal.
 
-Note: For illustration purposes, we assume the following environment:
+*Note*: For illustration purposes, we assume the following environment:
 
 * MySql version 5.5
 
@@ -32,8 +32,9 @@ The instructions should be adapted as necessary to match your environment.
 *Note*: The Nursa Portal build process is largely determined by the base
 Reactome build process. That process is complicated, idiosyncratic and
 changeable. There is no guide like this for the base Reactome product and
-no consolidated list of changes to the base Reactome build process.
-These instructions are current as of July 2018.
+no consolidated list of changes to the base Reactome build process. Changes
+to the process sometimes result in obscure errors that must be worked through
+on a case-by-case basis. These instructions are current as of July 2018.
 
 Build
 -----
