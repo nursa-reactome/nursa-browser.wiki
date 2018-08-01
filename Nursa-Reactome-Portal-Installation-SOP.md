@@ -7,7 +7,7 @@ Portal.
 
 * MySql version 5.5
 
-* Tomcat version 8
+* Tomcat version 7
 
 * Solr version 7.2.1
 
@@ -243,7 +243,7 @@ Build
         export MYSQL_HOME="/usr/local/opt/mysql"
         export SOLR_HOME="/var/solr/data"
         export SOLR_CONF="/usr/local/solr/server/etc"
-        export TOMCAT_HOME="/usr/share/tomcat8"
+        export TOMCAT_HOME="/usr/share/tomcat7"
         export REACTOME_HOME="/usr/local/reactome"
         export NEO4J_DATA="$REACTOME_HOME/GraphDB"
 
@@ -467,7 +467,7 @@ Deploy
 
 8. Install MySQL and tomcat:
 
-       yum install yum mysql55-server mysql55 tomcat8
+       yum install yum mysql55-server mysql55 tomcat7
 
 10. Start MySQL:
 
@@ -515,7 +515,7 @@ Deploy
         export NEO4J_HOME="/var/lib/neo4j"
         export SOLR_HOME="/var/solr/data"
         export SOLR_CONF="/opt/solr/server/etc"
-        export TOMCAT_HOME="/usr/share/tomcat8"
+        export TOMCAT_HOME="/usr/share/tomcat7"
         export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
         export NEO4J_DATA="$REACTOME_HOME/GraphDB"
 
@@ -538,7 +538,7 @@ Deploy
 
 34. Stop the services in the server console:
 
-        sudo service tomcat8 stop
+        sudo service tomcat7 stop
         sudo service neo4j stop
         sudo service solr stop
 
@@ -570,7 +570,7 @@ Deploy
 
         sudo service neo4j start
         sudo service solr start
-        sudo service tomcat8 start
+        sudo service tomcat7 start
 
 Redeployment
 ------------
