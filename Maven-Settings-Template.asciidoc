@@ -5,9 +5,15 @@
    environment.
  
    Note: This file is current as of July 2018. The settings defined by the
-   various Reactome projects are highly volatile across Reactome releases
-   and change without notice. Changes are usually manifested as obscure
-   run-time errors that refer indirectly to a setting defined here.
+   various Reactome projects often change across Reactome releases and the
+   Reactome project README documentation tends to lag. Changes are usually
+   manifested as obscure run-time errors that refer indirectly to a setting
+   defined here. The recommended remedy is to ssh into the release server
+   and check the relevant deployed properties file for appropriate values,
+   e.g.
+   <code>/var/lib/tomcat7/webapps/AnalysisService/WEB-INF/classes/analysis.properties</code>
+   and 
+   <code>/var/lib/tomcat7/webapps/ContentService/WEB-INF/classes/service.properties</code>
  -->
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
