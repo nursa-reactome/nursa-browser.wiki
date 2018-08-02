@@ -353,13 +353,13 @@ Build
     database location:
 
         mkdir -p $NEO4J_DATA
-        cp -R target/nursa.graphdb.5 $NEO4J_DATA
+        cp -R target/nursa.graphdb.v5 $NEO4J_DATA
 
 63. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
 
         (cd $NEO4J_DATA; \
-         rm -f nursa.graphdb; ln -s nursa.graphdb.5 nursa.graphdb)
+         rm -f nursa.graphdb; ln -s nursa.graphdb.v5 nursa.graphdb)
          rm -f graph.db; ln -s nursa.graphdb graph.db)
         (cd $NEO4J_HOME/data/databases/; \
          rm -f graph.db; ln -s $NEO4J_DATA/graph.db)
@@ -437,7 +437,7 @@ Build
 
 84. Bundle the Neo4j graph database:
 
-        tar czf graphdb.tar.gz -C $NEO4J_DATA nursa.graphdb.5
+        tar czf graphdb.tar.gz -C $NEO4J_DATA nursa.graphdb.v5
 
 85. Bundle the remaining Reactome files:
 
@@ -574,7 +574,7 @@ Deploy
 
         (cd $NEO4J_DATA; \
          sudo chown -R neo4j:neo4j .; \
-         ln -s nursa.graphdb.5 nursa.graphdb; \
+         ln -s nursa.graphdb.v5 nursa.graphdb; \
          ln -s nursa.graphdb graph.db)
         (cd $NEO4J_HOME/data/databases; \
          sudo -u neo4j ln -s $NEO4J_DATA/graph.db)
