@@ -455,6 +455,10 @@ Build
 
         tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
+85. Archive the bundle for posterity:
+
+        (cd $HOME/path/to/backups; tar czf nursa-v4.tar.gz -C $HOME/nursa_4)
+
 Deploy
 ------
 1. Open a console on your workstation `$HOME` directory.
