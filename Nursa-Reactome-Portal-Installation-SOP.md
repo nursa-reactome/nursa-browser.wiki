@@ -397,7 +397,7 @@ Build
     mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
     (cd /usr/local/reactomes/Reactome/production/Website/static/download; \
      tar xf $HOME/nursa_5/static.tar.gz -C 55; rm -f current; ln -s 55 current)
-   ```
+    ```
 
 67. Copy the `ReactomePathways.gmt` file:
     ```
