@@ -249,7 +249,6 @@ Build
         export SOLR_CONF="/usr/local/solr/server/etc"
         export TOMCAT_HOME="/usr/share/tomcat7"
         export REACTOME_HOME="/usr/local/reactome"
-        export NEO4J_DATA="$REACTOME_HOME/GraphDB"
 
     `SOLR_HOME` is the Solr cores parent directory, as specified
     by Solr. The other variables are convenience settings used
@@ -352,17 +351,17 @@ Build
 62. Copy the new database to the standard Reactome graph
     database location:
 
-        mkdir -p $NEO4J_DATA
-        cp -R target/nursa.graphdb.v5 $NEO4J_DATA
+        mkdir -p $REACTOME_HOME/GraphDB
+        cp -R target/nursa.graphdb.v5 $REACTOME_HOME/GraphDB
 
 63. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
 
-        (cd $NEO4J_DATA; \
+        (cd $REACTOME_HOME/GraphDB; \
          rm -f nursa.graphdb; ln -s nursa.graphdb.v5 nursa.graphdb)
          rm -f graph.db; ln -s nursa.graphdb graph.db)
         (cd $NEO4J_HOME/data/databases/; \
-         rm -f graph.db; ln -s $NEO4J_DATA/graph.db)
+         rm -f graph.db; ln -s $REACTOME_HOME/GraphDB/graph.db)
 
 64. Copy the existing interactors database from the release server:
 
@@ -384,19 +383,29 @@ Build
     problems, e.g. a Maven single-jar generator bug.
 
 65. ssh into the release site and tar the EHLD and interactors static files:
+    ```
+    ssh release.our.org
+    tar czf static.tar.gz \
+        -C /usr/local/reactomes/Reactome/production/Website/static/download/55 \
+        ehld interactors fireworks diagram
+    exit
+    ```
 
-        ssh release.our.org
-        tar czf static.tar.gz \
-          -C /usr/local/reactomes/Reactome/production/Website/static/download/55 \
-          ehld interactors fireworks diagram
-        exit
+66. Copy the static files to your workstation:
+    ```
+    scp release.our.org:static.tar.gz $HOME/nursa_5
+    mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
+    (cd /usr/local/reactomes/Reactome/production/Website/static/download; \
+     tar xf $HOME/nursa_5/static.tar.gz -C 55; rm -f current; ln -s 55 current)
+   ```
 
-66. Copy the static files in your local terminal:
-
-        scp release.our.org:static.tar.gz $HOME/nursa_5
-        mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
-        (cd /usr/local/reactomes/Reactome/production/Website/static/download; \
-         tar xf $HOME/nursa_5/static.tar.gz -C 55; rm -f current; ln -s 55 current)
+67. Copy the `ReactomePathways.gmt` file:
+    ```
+    scp release.our.org:/usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
+        $HOME/nursa_5
+    mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
+    cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
+    ```
 
 71. Make an Eclipse Java run configuration on the `search-indexer`
     `org.reactome.server.tools.indexer.Main` class with arguments:
@@ -421,32 +430,26 @@ Build
     cd to the workstation staging directory `$HOME/nursa_5`.
 
 82. Bundle the Solr files:
-
-        tar czf solr-conf.tar.gz -LC $SOLR_CONF \
-            jetty.xml realm.properties webdefault.xml
-        tar czf solr-data.tar.gz -LC $SOLR_HOME nursa reactome
+    ```
+    tar czf solr-conf.tar.gz -LC $SOLR_CONF \
+        jetty.xml realm.properties webdefault.xml
+    tar czf solr-data.tar.gz -LC $SOLR_HOME nursa reactome
+    ```
 
     The `-L` option follows symbolic links. The Linux
     version of this option is `-h`.
 
-83. Bundle the webapps:
+83. Copy the webapps to the staging area, excluding the
+    base Reactome product browser:
     ```
-    (cd $TOMCAT_HOME/webapps; ls \*.war) | \
-    xargs tar czf webapps.tar.gz -C $TOMCAT_HOME/webapps
+    for f in `ls $HOME/path/to/nursa-reactome/*/target/*.war | grep -v PathwayBrowser`; do \
+      cp $f .; \
+    done
     ```
 
 84. Bundle the Neo4j graph database:
 
-        tar czf graphdb.tar.gz -C $NEO4J_DATA nursa.graphdb.v5
-
-85. Bundle the remaining Reactome files:
-
-        tar czf static.tar.gz -C $REACTOME_HOME \
-            ContentService/interactors.db \
-            download/nursa_5 \
-            AnalysisService/input/analysis.bin \
-            GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
-            nursa
+        tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
 Deploy
 ------
@@ -518,19 +521,20 @@ Deploy
         ./setup-solr.sh -a -m mine -n 7.2.1
 
 25. Make the Reactome directories:
-
-        sudo chmod a+w /usr/local
-        mkdir -p /usr/local/reactomes/Reactome/production/GraphDB
-        sudo chown me:us /Users/reactome
+    ```
+    sudo chmod a+w /usr/local
+    mkdir -p /usr/local/reactomes/Reactome/production/GraphDB
+    sudo chown me:us /Users/reactome
+    ```
 
 27. Edit $HOME/.bashrc and add the following root environment variables:
-
-        export NEO4J_HOME="/var/lib/neo4j"
-        export SOLR_HOME="/var/solr/data"
-        export SOLR_CONF="/opt/solr/server/etc"
-        export TOMCAT_HOME="/usr/share/tomcat7"
-        export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
-        export NEO4J_DATA="$REACTOME_HOME/GraphDB"
+    ```
+    export NEO4J_HOME="/var/lib/neo4j"
+    export SOLR_HOME="/var/solr/data"
+    export SOLR_CONF="/opt/solr/server/etc"
+    export TOMCAT_HOME="/usr/share/tomcat7"
+    export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
+    ```
 
 28. Refresh your environment:
 
@@ -538,52 +542,58 @@ Deploy
 
 31. <a name="deploy-transfer-step"></a>
     Make a transfer staging directory on the server:
-
-        mkdir nursa_5
-        cd nursa_5
+    ```
+    mkdir nursa_5
+    cd nursa_5
+    ```
 
 32. Copy the Build [release bundle](#bundle-release-steps)
-    tar files from your workstation to the server in your
+    files from your workstation to the server in your
     workstation console:
     ```
-    scp $HOME/nursa_5/*.tar.gz me@target.our.org:nursa_5
+    scp $HOME/nursa_5/*.* me@target.our.org:nursa_5
     ```
 
 34. Stop the services in the server console:
-
-        sudo service tomcat7 stop
-        sudo service neo4j stop
-        sudo service solr stop
+    ```
+    sudo service tomcat7 stop
+    sudo service neo4j stop
+    sudo service solr stop
+    ```
 
 35. Extract the files:
-
-        sudo -u neo4j tar xf graphdb.tar.gz -C $NEO4J_DATA
-        sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
-        sudo -u solr tar xf solr-data.tar.gz -C $SOLR_HOME
-        sudo -u tomcat tar xf webapps.tar.gz -C $TOMCAT_HOME/webapps
-        mkdir -p $REACTOME_HOME/Website/static/download/55
-        tar xf static.tar.gz -C $REACTOME_HOME/Website/static/download/55
+    ```
+    sudo -u neo4j tar xf graphdb.tar.gz -C $REACTOME_HOME/GraphDB
+    sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
+    sudo -u solr tar xf solr-data.tar.gz -C $SOLR_HOME
+    sudo -u tomcat tar xf webapps.tar.gz -C $TOMCAT_HOME/webapps
+    mkdir -p $REACTOME_HOME/Website/static/download/55
+    tar xf static.tar.gz -C $REACTOME_HOME/Website/static/download/55
+    ```
 
 36. Enable the Reactome static content:
-
-        (cd $REACTOME_HOME/Website/static/download; \
-         rm -f current;  ln -s 55 current)
-        sudo chown -R tomcat:tomcat $REACTOME_HOME/*
+    ```
+    (cd $REACTOME_HOME/Website/static/download; \
+     rm -f current;  ln -s 55 current)
+    sudo chown -R tomcat:tomcat $REACTOME_HOME/*
+    ```
 
 37. Enable the Neo4j database:
-
-        (cd $NEO4J_DATA; \
-         sudo chown -R neo4j:neo4j .; \
-         ln -s nursa.graphdb.v5 nursa.graphdb; \
-         ln -s nursa.graphdb graph.db)
-        (cd $NEO4J_HOME/data/databases; \
-         sudo -u neo4j ln -s $NEO4J_DATA/graph.db)
+    ```
+    (cd $REACTOME_HOME/GraphDB; \
+     sudo chown -R neo4j:neo4j .; \
+     ln -s nursa.graphdb.v5 nursa.graphdb; \
+     ln -s nursa.graphdb graph.db)
+    (cd $NEO4J_HOME/data/databases; \
+     sudo -u neo4j ln -s $REACTOME_HOME/GraphDB/graph.db)
+    ```
 
 38. Restart the services:
-
-        sudo service neo4j start
-        sudo service solr start
-        sudo service tomcat7 start
+    ```
+    sudo service neo4j start
+    sudo service solr start
+    sudo service tomcat7 start
+    ```
 
 Redeployment
 ------------
