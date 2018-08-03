@@ -373,10 +373,14 @@ Build
 
 65. <a name="build-analysis-core"></a>
     Copy the analysis database:
-
-        scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin $HOME/nursa_5
-        (cd /usr/local/reactomes/Reactome/production/AnalysisService/input; \
-         cp $HOME/nursa_5/analysis_v55.bin .; rm analysis.bin; ln -s analysis_v55.bin analysis.bin)
+    ```
+    scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin \
+        $HOME/nursa_5
+    (cd /usr/local/reactomes/Reactome/production/AnalysisService/input; \
+     cp $HOME/nursa_5/analysis_v55.bin .;
+     rm analysis.bin;
+     ln -s analysis_v55.bin analysis.bin)
+    ```
 
     Copy the existing analysis intermediate file rather than following
     the `analysis-core` project README in order to work around various
@@ -569,6 +573,11 @@ Deploy
     sudo -u tomcat tar xf webapps.tar.gz -C $TOMCAT_HOME/webapps
     mkdir -p $REACTOME_HOME/Website/static/download/55
     tar xf static.tar.gz -C $REACTOME_HOME/Website/static/download/55
+    cp ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
+    scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin \
+        $HOME/nursa_5
+    cp $HOME/nursa_5/analysis_v55.bin \
+       /usr/local/reactomes/Reactome/production/AnalysisService/input
     ```
 
 36. Enable the Reactome static content:
@@ -578,7 +587,14 @@ Deploy
     sudo chown -R tomcat:tomcat $REACTOME_HOME/*
     ```
 
-37. Enable the Neo4j database:
+37. Enable the analysis file:
+    ```
+    (cd /usr/local/reactomes/Reactome/production/AnalysisService/input;
+     rm analysis.bin;
+     ln -s analysis_v55.bin analysis.bin)
+    ```
+
+38. Enable the Neo4j database:
     ```
     (cd $REACTOME_HOME/GraphDB; \
      sudo chown -R neo4j:neo4j .; \
@@ -588,7 +604,7 @@ Deploy
      sudo -u neo4j ln -s $REACTOME_HOME/GraphDB/graph.db)
     ```
 
-38. Restart the services:
+39. Restart the services:
     ```
     sudo service neo4j start
     sudo service solr start
