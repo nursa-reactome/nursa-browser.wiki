@@ -96,18 +96,20 @@ Build
 12. Open a console on the local repository location and build
     the following projects in reverse dependency order:
 
-        (cd interactors-core; mvn clean package -U -DskipTests)
         (cd data-content; \
          mvn clean package -U -P development,neo4j,solr,content)
         (cd content-service; \
          mvn clean package -U -P development,neo4j,solr,content,content-service)
         (cd graph-importer; mvn clean package -U)
+        (cd diagram-converter; mvn clean package -U)
+        (cd fireworks-layout; mvn clean package -U)
         (cd search-indexer; mvn clean package -U)
         (cd nursa-model; mvn clean install -U)
         (cd nursa-service; mvn clean package -U -P development,solr,nursa)
         (cd analysis-core; mvn clean install -U)
         (cd analysis-service; mvn clean package -U -P analysis-service)
         (cd gsea-model; mvn clean install -U)
+        (cd gsea-desktop; mvn clean install -U)
         (cd gsea-service; mvn clean package -U -P gsea)
         (cd widgets; mvn clean install -U)
         (cd browser; mvn clean install -U)
@@ -143,33 +145,22 @@ Build
     * The `slicingTool` fork includes a `topics.txt` file
       tailored for the Nursa Reactome portal.
 
-    * `interactors-core` need not be installed because there
-      are no Nursa Reactome modifications.
-
     * The remaining projects are not installed because they
       are not used by other projects.
 
-    * The `interactors-core` tests are skipped per the project
-      README.
+13. Make and install the custom gsea Maven artifact:
+    ```
+    (cd $HOME/path/to/nursa-reactome/gsea-desktop;
+     mvn clean package -U;
+     mvn install:install-file -Dfile=dist/gsea-3.0.jar \
+         -DgroupId=edu.mit.broad -DartifactId=gsea \
+         -Dversion=3.0 -Dpackaging=jar)
+    ```
 
-    * `gsea-service` runs unit tests but not integration tests
-      by default as described in the project README.
-
-    * `nursa-service` skips integration tests by default as
-      described in the project README.
-
-13. Create a `spring-boot:run` `Run` configuration for the
+14. Create a `spring-boot:run` `Run` configuration for the
     [GSEA Service](https://github.com/nursa-reactome/gsea-service)
     and [Nursa Service](https://github.com/nursa-reactome/nursa-service)
     projects, as desribed in the README files.
-
-14. <a name="static_content_links"></a>
-    Prepare the Reactome home directory:
-
-        (cd /usr/local; ln -s reactomes/Reactome/production reactome)
-
-    `/usr/local/reactome` can be reset to point to different
-    locations for development flexibility.
 
 15. Clone the `Reactome/CuratorTool` repository into your
     local workspace. `CuratorTool` is a large repository,
@@ -179,13 +170,13 @@ Build
     _Note_: this is a stop-gap measure until the `slicingTool`
     project has a self-contained Maven build.  
 
-17. <a name="build_slicing_run"></a>
+16. <a name="build_slicing_run"></a>
     Create a `CuratorTool` Eclipse Java run configuration with
     main class `org.gk.slicing.SlicingEngine` and VM argument
     `-Xmx8G`. Add the `slicingTool`
     project to the run configuration classpath.
 
-18. Copy `slicingTool/slicingTool.prop.template` to
+17. Copy `slicingTool/slicingTool.prop.template` to
     `slicingTool/slicingTool.prop` and modify it per the
     file instructions with the following settings:
 
@@ -248,7 +239,7 @@ Build
         export SOLR_HOME="/var/solr/data"
         export SOLR_CONF="/usr/local/solr/server/etc"
         export TOMCAT_HOME="/usr/share/tomcat7"
-        export REACTOME_HOME="/usr/local/reactome"
+        export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
 
     `SOLR_HOME` is the Solr cores parent directory, as specified
     by Solr. The other variables are convenience settings used
@@ -275,18 +266,20 @@ Build
 
 43. Transfer the snapshot to your local staging area from a
     workstation console:
-
-        scp -u me -p mine curation.our.org:gk_central.sql.gz \
-            $HOME/nursa_5
-        gunzip $HOME/nursa_5/gk_central.sql.gz
+    ```
+    scp -u me -p mine curation.our.org:gk_central.sql.gz \
+        $HOME/nursa_5
+    gunzip $HOME/nursa_5/gk_central.sql.gz
+    ```
 
 51. Create and import the slicing input MySQL database:
+    ```
+    mysqladmin --user=me --password=mine create gk_central
+    mysql --user=me --password=mine \
+          gk_central <$HOME/nursa_5/gk_central.sql
+    ```
 
-        mysqladmin --user=me --password=mine create gk_central
-        mysql --user=me --password=mine \
-              gk_central <$HOME/nursa_5/gk_central.sql
-
-    Be sure to include the `gk_central` database
+    *Caution*: Be sure to include the `gk_central` database
     argument.
 
 52. Delete the `gk_central` SQL from the staging area, since it
@@ -294,7 +287,8 @@ Build
 
         rm $HOME/nursa_5/gk_central.sql
 
-53. Release the Nursa pathway in the CuratorTool as follows:
+53. Review the Nursa portal Nuclear Receptor Signaling pathway in
+    the CuratorTool as follows:
 
     * Open the CuratorTool
     * Create a new project
@@ -302,7 +296,10 @@ Build
     * Open the Database Browser Schema view
     * Select `Pathway`
     * Search for _displayName `Signaling by Nuclear Receptors`
-    * Check out that instance
+    * Examine the child pathways release status
+
+54. If it is desirable to release the child pathways:
+    * Check out the `Signaling by Nuclear Receptors` instance
     * Switch to the main CuratorTool window
     * Select `Pathway`
     * Double-click on `Signaling by Nuclear Receptors` to open the edit property panel
@@ -310,19 +307,20 @@ Build
     * Change the _doRelease flag to `true` and answer yes in the propagation pop-up
     * Select Database > Check In
 
-54. Download the pathway topics to `$HOME/nursa_5/reactome_topics.txt`.
+55. Download the pathway topics to `$HOME/nursa_5/reactome_topics.txt`.
     Ask a curator for the location of the topics file for the target Reactome
     release.
 
-55. Prepend the top-level Nursa pathway:
+56. Prepend the top-level Nursa pathway:
 
-        echo '9006931 Signaling by Nuclear Receptors' | \
-             cat - reactome_topics.txt >nursa_topics.txt
+        (cd $HOME/nursa_5; \
+         echo '9006931 Signaling by Nuclear Receptors' | \
+         cat - reactome_topics.txt >nursa_topics.txt)
 
     where `9006931` is the NR signaling pathway DB_ID shown
     in the Curator Tool (change if necessary).
 
-56. <a name="build-slicing-step"></a>
+57. <a name="build-slicing-step"></a>
     Modify `slicingTool/slicingTool.prop` with the following
     settings:
 
@@ -339,7 +337,7 @@ Build
     curation snapshot. This is important to get right because
     it determines which curation changes are applied.
 
-57. Launch the `CurationTool` [Slicing run](#build_slicing_run)
+58. Launch the `CurationTool` [Slicing run](#build_slicing_run)
     configuration in Eclipse.
 
 61. Open a console on the `graph-importer` project and
@@ -356,23 +354,52 @@ Build
 
 63. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
+    ```
+    (cd $REACTOME_HOME/GraphDB; \
+     rm -f nursa.graphdb; ln -s nursa.graphdb.v5 nursa.graphdb)
+     rm -f graph.db; ln -s nursa.graphdb graph.db)
+    (cd $NEO4J_HOME/data/databases/; \
+     rm -f graph.db; ln -s $REACTOME_HOME/GraphDB/graph.db)
+    ```
 
-        (cd $REACTOME_HOME/GraphDB; \
-         rm -f nursa.graphdb; ln -s nursa.graphdb.v5 nursa.graphdb)
-         rm -f graph.db; ln -s nursa.graphdb graph.db)
-        (cd $NEO4J_HOME/data/databases/; \
-         rm -f graph.db; ln -s $REACTOME_HOME/GraphDB/graph.db)
+64. Make an Eclipse Java run configuration for the
+    `diagram-converter` `org.reactome.server.diagram.converter.Main`
+    class with program arguments:
+    
+        -d mine -f nursa_5 -g me -h mine -o target
+ 
+64. Run the `diagram-converter` Eclipse run configration.
 
-64. Copy the existing interactors database from the release server:
+65. Move the  `diagram-converter` output to the install location:
 
-        scp release.our.org:/usr/local/reactomes/Reactome/production/ContentService/interactors.db \
-            $HOME/nursa_5/interactors_v55.db
-        (cd /usr/local/reactome/ContentService; \
-         cp $HOME/nursa_5/interactors_v55.db .; \
-         rm interactors.db; ln -s interactors_v55.db interactors.db)
+        mv $HOME/path/to/nursa-reactome/diagram-converter/target/* \ 
+           $REACTOME_HOME/Website/static/download/55/fireworks
 
-65. <a name="build-analysis-core"></a>
-    Copy the analysis database:
+71. Make an Eclipse Java run configuration for the
+    `fireworks-layout` `org.reactome.server.fireworks.Main`
+    class with program arguments:
+    
+        -k mine -s Homo_sapiens -f config -o output -v
+    
+    and VM arguments `-Xmx8G`.
+
+72. Run the `fireworks-layout` Eclipse run configration.
+
+73. Move the `fireworks-layout` output to the install location:
+
+        mv output $REACTOME_HOME/Website/static/download/55/fireworks
+
+76. Copy the existing interactors database from the release server:
+    ```
+    scp release.our.org:/usr/local/reactomes/Reactome/production/ContentService/interactors.db \
+        $HOME/nursa_5/interactors_v55.db
+    (cd $REACTOME_HOME/ContentService; \
+     cp $HOME/nursa_5/interactors_v55.db .; \
+     rm interactors.db; ln -s interactors_v55.db interactors.db)
+    ```
+
+77. <a name="build-analysis-core"></a>
+    Copy the existing analysis database from the release server:
     ```
     scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin \
         $HOME/nursa_5
@@ -384,26 +411,17 @@ Build
 
     Copy the existing analysis intermediate file rather than following
     the `analysis-core` project README in order to work around various
-    problems, e.g. a Maven single-jar generator bug.
+    problems, e.g. a Maven single-jar generator bug. The standard
+    Reactome analysis database is sufficient for the Nursa portal.
 
-65. ssh into the release site and tar the EHLD and interactors static files:
-    ```
-    ssh release.our.org
-    tar czf static.tar.gz \
-        -C /usr/local/reactomes/Reactome/production/Website/static/download/55 \
-        ehld interactors fireworks diagram
-    exit
-    ```
-
-66. Copy the static files to your workstation:
+79. Copy the static files to your workstation:
     ```
     scp release.our.org:static.tar.gz $HOME/nursa_5
-    mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
     (cd /usr/local/reactomes/Reactome/production/Website/static/download; \
      tar xf $HOME/nursa_5/static.tar.gz -C 55; rm -f current; ln -s 55 current)
     ```
 
-67. Copy the `ReactomePathways.gmt` file:
+80. Copy the `ReactomePathways.gmt` file:
     ```
     scp release.our.org:/usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
         $HOME/nursa_5
@@ -411,29 +429,30 @@ Build
     cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
     ```
 
-71. Make an Eclipse Java run configuration on the `search-indexer`
+81. Make an Eclipse Java run configuration on the `search-indexer`
     `org.reactome.server.tools.indexer.Main` class with arguments:
 
-        -g mine -m mine -p smtp.our.org -r me@our.org -h /usr/local/reactome/interactors/interactors.db
+        -g mine -m mine -p smtp.our.org -r me@our.org \
+        -h $REACTOME_HOME/ContentService/interactors.db
 
     This configuration runs the indexer directly rather than using the
     `setup-solr.sh` script, which does not support a local workstation environment.
 
-72. Set the Eclipse Preferences Run/Debug Console buffer size to a reasonable
+82. Set the Eclipse Preferences Run/Debug Console buffer size to a reasonable
     size, say 100,000, since the `search-indexer` execution will unintentionally
     eat up the buffer with a status that doesn't run as expected in an Eclipse
     console window.
 
-73. Launch the Eclipse `search-indexer` run configuration to build the index.
+83. Launch the Eclipse `search-indexer` run configuration to build the index.
 
-74. Populate the Solr `nursa` index as described in the `nursa-indexer` README.
+84. Populate the Solr `nursa` index as described in the `nursa-indexer` README.
 
-75. Verify the application.
+85. Verify the application.
 
-81. <a name="bundle-release-steps"></a>
+91. <a name="bundle-release-steps"></a>
     cd to the workstation staging directory `$HOME/nursa_5`.
 
-82. Bundle the Solr files:
+92. Bundle the Solr files:
     ```
     tar czf solr-conf.tar.gz -LC $SOLR_CONF \
         jetty.xml realm.properties webdefault.xml
@@ -443,7 +462,7 @@ Build
     The `-L` option follows symbolic links. The Linux
     version of this option is `-h`.
 
-83. Copy the webapps to the staging area, excluding the
+93. Copy the webapps to the staging area, excluding the
     base Reactome product browser:
     ```
     for f in `ls $HOME/path/to/nursa-reactome/*/target/*.war | grep -v PathwayBrowser`; do \
@@ -451,11 +470,11 @@ Build
     done
     ```
 
-84. Bundle the Neo4j graph database:
+94. Bundle the Neo4j graph database:
 
         tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
-85. Archive the bundle for posterity:
+95. Archive the bundle for posterity:
 
         (cd $HOME/path/to/backups; tar czf nursa-v4.tar.gz -C $HOME/nursa_4)
 
@@ -532,6 +551,7 @@ Deploy
     ```
     sudo chmod a+w /usr/local
     mkdir -p /usr/local/reactomes/Reactome/production/GraphDB
+    mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
     sudo chown me:us /Users/reactome
     ```
 
@@ -578,10 +598,7 @@ Deploy
     mkdir -p $REACTOME_HOME/Website/static/download/55
     tar xf static.tar.gz -C $REACTOME_HOME/Website/static/download/55
     cp ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
-    scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin \
-        $HOME/nursa_5
-    cp $HOME/nursa_5/analysis_v55.bin \
-       /usr/local/reactomes/Reactome/production/AnalysisService/input
+    cp $HOME/nursa_5/analysis_v55.bin $REACTOME_HOME/AnalysisService/input
     ```
 
 36. Enable the Reactome static content:
@@ -593,9 +610,9 @@ Deploy
 
 37. Enable the analysis file:
     ```
-    (cd /usr/local/reactomes/Reactome/production/AnalysisService/input;
-     rm analysis.bin;
-     ln -s analysis_v55.bin analysis.bin)
+    (cd $REACTOME_HOME/AnalysisService/input; \
+     rm analysis.bin; ln -s analysis_v55.bin analysis.bin)
+    sudo chown -R tomcat:tomcat $REACTOME_HOME/*
     ```
 
 38. Enable the Neo4j database:
