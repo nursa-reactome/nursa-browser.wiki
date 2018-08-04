@@ -632,6 +632,20 @@ Deploy
     sudo service tomcat7 start
     ```
 
+40. Once the release is verified, cd in a workstation
+    console to each local `nursa-reactome` project, commit
+    any pending changes on the master branch, tag the source
+    as `nursa-v5` (`git tag nursa-v5`) and update the
+    GitHub repository (`git push; git push --tags`). If,
+    and only if, you are confident that all projects are
+    committed and ready to be tagged, then you can do this
+    as follows:
+    ```
+    for d in $HOME/path/to/nursa-reactome/*; \
+    do (cd $d; git tag nursa-v5; git push; git push --tags); \
+    done
+    ```
+
 Redeployment
 ------------
 Update a previously deployed target AWS instance by starting
