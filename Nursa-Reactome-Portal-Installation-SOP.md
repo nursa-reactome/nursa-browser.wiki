@@ -340,11 +340,16 @@ Build
 58. Launch the `CurationTool` [Slicing run](#build_slicing_run)
     configuration in Eclipse.
 
+59. Close the CuratorTool, if necessary.
+ 
 61. Open a console on the `graph-importer` project and
     build the graph database:
 
         ./setup-graph.sh -j -t nursa_5 -u me -p mine \
                          -d target -e nursa.graphdb.v5
+
+    *Note*: If a NPE error is thrown, then ensure that the
+    CuratorTool is closed and rerun.
 
 62. Copy the new database to the standard Reactome graph
     database location:
@@ -432,7 +437,7 @@ Build
 81. Make an Eclipse Java run configuration on the `search-indexer`
     `org.reactome.server.tools.indexer.Main` class with arguments:
 
-        -g mine -m mine -p smtp.our.org -r me@our.org \
+        -d mine -g mine -i smtp.our.org -k me@our.org \
         -h $REACTOME_HOME/ContentService/interactors.db
 
     This configuration runs the indexer directly rather than using the
