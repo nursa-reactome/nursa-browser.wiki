@@ -373,7 +373,7 @@ Build
     
         -d mine -f nursa_5 -g me -h mine -o target
  
-64. Run the `diagram-converter` Eclipse run configration.
+64. Run the `diagram-converter` Eclipse run configuration.
 
 65. Move the  `diagram-converter` output to the install location:
 
@@ -388,7 +388,7 @@ Build
     
     and VM arguments `-Xmx8G`.
 
-72. Run the `fireworks-layout` Eclipse run configration.
+72. Run the `fireworks-layout` Eclipse run configuration.
 
 73. Move the `fireworks-layout` output to the install location:
 
