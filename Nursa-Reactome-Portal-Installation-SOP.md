@@ -394,7 +394,7 @@ Build
 
         mv output $REACTOME_HOME/Website/static/download/55/fireworks
 
-76. Copy the existing interactors database from the release server:
+81. Copy the existing interactors database from the release server:
     ```
     scp release.our.org:/usr/local/reactomes/Reactome/production/ContentService/interactors.db \
         $HOME/nursa_5/interactors_v55.db
@@ -403,7 +403,7 @@ Build
      rm interactors.db; ln -s interactors_v55.db interactors.db)
     ```
 
-77. <a name="build-analysis-core"></a>
+82. <a name="build-analysis-core"></a>
     Copy the existing analysis database from the release server:
     ```
     scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin \
@@ -419,14 +419,22 @@ Build
     problems, e.g. a Maven single-jar generator bug. The standard
     Reactome analysis database is sufficient for the Nursa portal.
 
-79. Copy the static files to your workstation:
+83. ssh into the release server and bundle the EHLD files:
     ```
-    scp release.our.org:static.tar.gz $HOME/nursa_5
-    (cd /usr/local/reactomes/Reactome/production/Website/static/download; \
-     tar xf $HOME/nursa_5/static.tar.gz -C 55; rm -f current; ln -s 55 current)
+    ssh release.our.org
+    tar czf static.tar.gz \
+        -C /usr/local/reactomes/Reactome/production/Website/static/download \
+        ehld
+    exit
     ```
 
-80. Copy the `ReactomePathways.gmt` file:
+84. Copy the release server EHLD files to your workstation:
+    ```
+    scp release.our.org:ehld.tar.gz $HOME/nursa_5
+    tar xf $HOME/nursa_5/ehld.tar.gz -C $REACTOME_HOME/Website/static/download/55
+    ```
+
+100. Copy the `ReactomePathways.gmt` file:
     ```
     scp release.our.org:/usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
         $HOME/nursa_5
@@ -434,7 +442,7 @@ Build
     cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
     ```
 
-81. Make an Eclipse Java run configuration on the `search-indexer`
+101. Make an Eclipse Java run configuration on the `search-indexer`
     `org.reactome.server.tools.indexer.Main` class with arguments:
 
         -d mine -g mine -i smtp.our.org -k me@our.org \
@@ -443,21 +451,21 @@ Build
     This configuration runs the indexer directly rather than using the
     `setup-solr.sh` script, which does not support a local workstation environment.
 
-82. Set the Eclipse Preferences Run/Debug Console buffer size to a reasonable
+102. Set the Eclipse Preferences Run/Debug Console buffer size to a reasonable
     size, say 100,000, since the `search-indexer` execution will unintentionally
     eat up the buffer with a status that doesn't run as expected in an Eclipse
     console window.
 
-83. Launch the Eclipse `search-indexer` run configuration to build the index.
+103. Launch the Eclipse `search-indexer` run configuration to build the index.
 
-84. Populate the Solr `nursa` index as described in the `nursa-indexer` README.
+104. Populate the Solr `nursa` index as described in the `nursa-indexer` README.
 
-85. Verify the application.
+105. Verify the application.
 
-91. <a name="bundle-release-steps"></a>
+111. <a name="bundle-release-steps"></a>
     cd to the workstation staging directory `$HOME/nursa_5`.
 
-92. Bundle the Solr files:
+112. Bundle the Solr files:
     ```
     tar czf solr-conf.tar.gz -LC $SOLR_CONF \
         jetty.xml realm.properties webdefault.xml
@@ -467,7 +475,7 @@ Build
     The `-L` option follows symbolic links. The Linux
     version of this option is `-h`.
 
-93. Copy the webapps to the staging area, excluding the
+113. Copy the webapps to the staging area, excluding the
     base Reactome product browser:
     ```
     for f in `ls $HOME/path/to/nursa-reactome/*/target/*.war | grep -v PathwayBrowser`; do \
@@ -475,13 +483,19 @@ Build
     done
     ```
 
-94. Bundle the Neo4j graph database:
+114. Bundle the Neo4j graph database:
 
         tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
-95. Archive the staging bundle for posterity:
+115. Copy the diagram and fireworks files to the staging static bundle:
+     ```
+     tar czf $HOME/nursa_5/diagram.tar.gz \
+         -C $REACTOME_HOME/Website/static/download/55 ehld diagram
+            
 
-        (cd $HOME/path/to/backups; tar czf nursa-v4.tar.gz -C $HOME/nursa_4)
+116. Archive the staging bundle for posterity:
+
+        (cd $HOME/path/to/backups; tar czf nursa-v5.tar.gz -C $HOME/nursa_5)
 
 Deploy
 ------
