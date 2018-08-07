@@ -479,7 +479,7 @@ Build
 
         tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
-95. Archive the bundle for posterity:
+95. Archive the staging bundle for posterity:
 
         (cd $HOME/path/to/backups; tar czf nursa-v4.tar.gz -C $HOME/nursa_4)
 
