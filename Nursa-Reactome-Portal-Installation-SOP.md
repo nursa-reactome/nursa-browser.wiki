@@ -485,13 +485,12 @@ Build
 
 114. Bundle the Neo4j graph database:
 
-        tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
+         tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
 115. Copy the diagram and fireworks files to the staging static bundle:
-     ```
-     tar czf $HOME/nursa_5/diagram.tar.gz \
-         -C $REACTOME_HOME/Website/static/download/55 ehld diagram
-            
+     
+         tar czf $HOME/nursa_5/diagram.tar.gz \
+             -C $REACTOME_HOME/Website/static/download/55 ehld diagram
 
 116. Archive the staging bundle for posterity:
 
