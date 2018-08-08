@@ -472,16 +472,16 @@ Build
      tar czf solr-data.tar.gz -LC $SOLR_HOME nursa reactome
      ```
 
-    The `-L` option follows symbolic links. The Linux
-    version of this option is `-h`.
+     The `-L` option follows symbolic links. The Linux
+     version of this option is `-h`.
 
 113. Copy the webapps to the staging area, excluding the
-    base Reactome product browser:
-    ```
-    for f in `ls $HOME/path/to/nursa-reactome/*/target/*.war | grep -v PathwayBrowser`; do \
-      cp $f .; \
-    done
-    ```
+     base Reactome product browser:
+     ```
+     for f in `ls $HOME/path/to/nursa-reactome/*/target/*.war | grep -v PathwayBrowser`; do \
+       cp $f .; \
+     done
+     ```
 
 114. Bundle the Neo4j graph database:
 
