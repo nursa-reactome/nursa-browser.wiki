@@ -587,7 +587,7 @@ Deploy
     export NEO4J_HOME="/var/lib/neo4j"
     export SOLR_HOME="/var/solr/data"
     export SOLR_CONF="/opt/solr/server/etc"
-    export TOMCAT_DATA='/var/lib/tomcat8'
+    export TOMCAT_DATA='/var/lib/tomcat7'
     export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
     ```
 
