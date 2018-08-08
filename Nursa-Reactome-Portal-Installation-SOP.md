@@ -238,12 +238,18 @@ Build
         export MYSQL_HOME="/usr/local/opt/mysql"
         export SOLR_HOME="/var/solr/data"
         export SOLR_CONF="/usr/local/solr/server/etc"
-        export TOMCAT_DATA=`catalina -h | grep CATALINA_BASE | grep -oE '[^[:blank:]]+$'`
+        export TOMCAT_DATA=`"/usr/local/tomcat7"
         export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
 
-    `TOMCAT_DATA` is the tomcat deployment location, known as `CATALINA_BASE`
-    in tomcat. `catalina -h` lists the tomcat help, including `CATALINA_BASE`.
-  
+    `TOMCAT_DATA` is the tomcat deployment location. For some
+    installations, this is the value of the tomcat `CATALINA_BASE`
+    variable which can be determined by the following command:
+
+        catalina -h | grep CATALINA_BASE | grep -oE '[^[:blank:]]+$'
+    
+    Alternatively, consult your tomcat installation documentation.
+    Verify that the location has a `webapps` subdirectory.
+
     `SOLR_HOME` is the Solr cores parent directory, as specified
     by Solr. The other variables are convenience settings used
     in subsequent steps.
@@ -581,7 +587,7 @@ Deploy
     export NEO4J_HOME="/var/lib/neo4j"
     export SOLR_HOME="/var/solr/data"
     export SOLR_CONF="/opt/solr/server/etc"
-    export TOMCAT_DATA=`catalina -h | grep CATALINA_BASE | grep -oE '[^[:blank:]]+$'`
+    export TOMCAT_DATA='/var/lib/tomcat8'
     export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
     ```
 
