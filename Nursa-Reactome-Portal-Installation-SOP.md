@@ -637,8 +637,8 @@ Deploy
 41. Enable the Reactome graph database:
     ```
     (cd $REACTOME_HOME/GraphDB; \
-     sudo -u tomcat rm -f graph.db; \
-     sudo -u tomcat ln -s nursa.graphdb.v5 graph.db)
+     sudo -u neo4j rm -f graph.db; \
+     sudo -u neo4j ln -s nursa.graphdb.v5 graph.db)
     ```
 
 42. Enable the Reactome static content:
@@ -662,7 +662,7 @@ Deploy
      sudo -u tomcat ln -s nursa.graphdb.v5 nursa.graphdb; \
      sudo -u tomcat ln -s nursa.graphdb graph.db)
     (cd $NEO4J_HOME/data/databases; \
-     sudo -u neo4j ln -s $REACTOME_HOME/GraphDB/graph.db)
+     [ -e graph.db ] || sudo -u neo4j ln -s $REACTOME_HOME/GraphDB/graph.db)
     ```
 
 45. Restart the services:
