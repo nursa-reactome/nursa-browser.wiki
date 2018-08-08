@@ -679,7 +679,11 @@ Deploy
      [ -e graph.db ] || sudo -u neo4j ln -s $REACTOME_HOME/GraphDB/graph.db)
     ```
 
-45. Restart the services:
+45. Check the Neo4j, tomcat and Solr versions and update them if
+    necessary. For example, run `neo4j version` to see the current version
+    and `sudo yum update neo4j` to update the version.
+
+46. Restart the services:
     ```
     sudo service neo4j start
     sudo service solr start
