@@ -608,50 +608,72 @@ Deploy
     sudo service solr stop
     ```
 
-35. Extract the files:
+35. Backup the target areas:
     ```
-    sudo -u neo4j tar xf graphdb.tar.gz -C $REACTOME_HOME/GraphDB
-    sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
-    sudo -u solr tar xf solr-data.tar.gz -C $SOLR_HOME
-    sudo -u tomcat tar xf webapps.tar.gz -C $TOMCAT_HOME/webapps
-    mkdir -p $REACTOME_HOME/Website/static/download/55
-    tar xf static.tar.gz -C $REACTOME_HOME/Website/static/download/55
-    cp ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
-    cp $HOME/nursa_5/analysis_v55.bin $REACTOME_HOME/AnalysisService/input
+    tar czf solr-conf-v4.tar.gz -C $SOLR_CONF `(cd $SOLR_CONF; ls)`
+    tar czf solr-data-v4.tar.gz -C $SOLR_DATA `(cd $SOLR_DATA; ls)`
+    tar czf webapps-v4.tar.gz -C $TOMCAT_HOME/webapps \
+        `(cd $TOMCAT_HOME/webapps; ls *.war)`
+    cp /usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
+       ReactomePathways_v5.gmt
     ```
 
-36. Enable the Reactome static content:
+36. Extract the files:
+    ```
+    sudo -u neo4j tar xf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB
+    sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
+    sudo -u solr tar xf solr-data.tar.gz -C $SOLR_DATA
+    sudo -u tomcat cp *.war $TOMCAT_HOME/webapps
+    sudo -u tomcat mkdir -p $REACTOME_HOME/Website/static/download/55
+    sudo -u tomcat tar xf diagram.tar.gz \
+                       -C $REACTOME_HOME/Website/static/download/55
+    sudo -u tomcat tar xf fireworks.tar.gz \
+                       -C $REACTOME_HOME/Website/static/download/55
+    sudo -u tomcat mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
+    sudo -u tomcat cp ReactomePathways.gmt \
+                      /usr/local/gkb/GKB/scripts/release/WebELVTool
+    sudo -u tomcat cp analysis_v55.bin $REACTOME_HOME/AnalysisService/input
+    ```
+
+41. Enable the Reactome graph database:
+    ```
+    (cd $REACTOME_HOME/GraphDB; \
+     sudo -u tomcatrm -f graph.db; \
+     sudo -u tomcatln -s nursa.graphdb.v4 graph.db)
+    ```
+
+42. Enable the Reactome static content:
     ```
     (cd $REACTOME_HOME/Website/static/download; \
-     rm -f current;  ln -s 55 current)
-    sudo chown -R tomcat:tomcat $REACTOME_HOME/*
+     sudo -u tomcat rm -f current; \
+     sudo -u tomcat ln -s 55 current)
     ```
 
-37. Enable the analysis file:
+43. Enable the analysis file:
     ```
     (cd $REACTOME_HOME/AnalysisService/input; \
-     rm analysis.bin; ln -s analysis_v55.bin analysis.bin)
-    sudo chown -R tomcat:tomcat $REACTOME_HOME/*
+     sudo -u tomcat rm analysis.bin; \
+     sudo -u tomcat ln -s analysis_v55.bin analysis.bin)
     ```
 
-38. Enable the Neo4j database:
+44. Enable the Neo4j database:
     ```
     (cd $REACTOME_HOME/GraphDB; \
      sudo chown -R neo4j:neo4j .; \
-     ln -s nursa.graphdb.v5 nursa.graphdb; \
-     ln -s nursa.graphdb graph.db)
+     sudo -u tomcat ln -s nursa.graphdb.v5 nursa.graphdb; \
+     sudo -u tomcat ln -s nursa.graphdb graph.db)
     (cd $NEO4J_HOME/data/databases; \
      sudo -u neo4j ln -s $REACTOME_HOME/GraphDB/graph.db)
     ```
 
-39. Restart the services:
+45. Restart the services:
     ```
     sudo service neo4j start
     sudo service solr start
     sudo service tomcat7 start
     ```
 
-40. Once the release is verified, cd in a workstation
+50. Once the release is verified, cd in a workstation
     console to each local `nursa-reactome` project, commit
     any pending changes on the master branch, tag the source
     as `nursa-v5` (`git tag nursa-v5`) and update the
