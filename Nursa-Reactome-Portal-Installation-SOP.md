@@ -375,7 +375,7 @@ Build
  
 64. Run the `diagram-converter` Eclipse run configuration.
 
-65. Move the  `diagram-converter` output to the install location:
+65. Move the `diagram-converter` output to the install location:
 
         mv $HOME/path/to/nursa-reactome/diagram-converter/target/* \ 
            $REACTOME_HOME/Website/static/download/55/fireworks
