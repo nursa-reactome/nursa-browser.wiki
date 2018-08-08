@@ -435,26 +435,26 @@ Build
     ```
 
 100. Copy the `ReactomePathways.gmt` file:
-    ```
-    scp release.our.org:/usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
-        $HOME/nursa_5
-    mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
-    cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
-    ```
+     ```
+     scp release.our.org:/usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
+         $HOME/nursa_5
+     mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
+     cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
+     ```
 
 101. Make an Eclipse Java run configuration on the `search-indexer`
-    `org.reactome.server.tools.indexer.Main` class with arguments:
+     `org.reactome.server.tools.indexer.Main` class with arguments:
 
-        -d mine -g mine -i smtp.our.org -k me@our.org \
-        -h $REACTOME_HOME/ContentService/interactors.db
+         -d mine -g mine -i smtp.our.org -k me@our.org \
+         -h $REACTOME_HOME/ContentService/interactors.db
 
-    This configuration runs the indexer directly rather than using the
-    `setup-solr.sh` script, which does not support a local workstation environment.
+     This configuration runs the indexer directly rather than using the
+     `setup-solr.sh` script, which does not support a local workstation environment.
 
 102. Set the Eclipse Preferences Run/Debug Console buffer size to a reasonable
-    size, say 100,000, since the `search-indexer` execution will unintentionally
-    eat up the buffer with a status that doesn't run as expected in an Eclipse
-    console window.
+     size, say 100,000, since the `search-indexer` execution will unintentionally
+     eat up the buffer with a status that doesn't run as expected in an Eclipse
+     console window.
 
 103. Launch the Eclipse `search-indexer` run configuration to build the index.
 
@@ -463,14 +463,14 @@ Build
 105. Verify the application.
 
 111. <a name="bundle-release-steps"></a>
-    cd to the workstation staging directory `$HOME/nursa_5`.
+     cd to the workstation staging directory `$HOME/nursa_5`.
 
 112. Bundle the Solr files:
-    ```
-    tar czf solr-conf.tar.gz -LC $SOLR_CONF \
-        jetty.xml realm.properties webdefault.xml
-    tar czf solr-data.tar.gz -LC $SOLR_HOME nursa reactome
-    ```
+     ```
+     tar czf solr-conf.tar.gz -LC $SOLR_CONF \
+         jetty.xml realm.properties webdefault.xml
+     tar czf solr-data.tar.gz -LC $SOLR_HOME nursa reactome
+     ```
 
     The `-L` option follows symbolic links. The Linux
     version of this option is `-h`.
