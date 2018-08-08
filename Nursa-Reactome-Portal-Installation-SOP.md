@@ -638,7 +638,7 @@ Deploy
     ```
     (cd $REACTOME_HOME/GraphDB; \
      sudo -u tomcat rm -f graph.db; \
-     sudo -u tomcat ln -s nursa.graphdb.v4 graph.db)
+     sudo -u tomcat ln -s nursa.graphdb.v5 graph.db)
     ```
 
 42. Enable the Reactome static content:
