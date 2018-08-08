@@ -238,9 +238,12 @@ Build
         export MYSQL_HOME="/usr/local/opt/mysql"
         export SOLR_HOME="/var/solr/data"
         export SOLR_CONF="/usr/local/solr/server/etc"
-        export TOMCAT_HOME="/usr/share/tomcat7"
+        export TOMCAT_DATA=`catalina -h | grep CATALINA_BASE | grep -oE '[^[:blank:]]+$'`
         export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
 
+    `TOMCAT_DATA` is the tomcat deployment location, known as `CATALINA_BASE`
+    in tomcat. `catalina -h` lists the tomcat help, including `CATALINA_BASE`.
+  
     `SOLR_HOME` is the Solr cores parent directory, as specified
     by Solr. The other variables are convenience settings used
     in subsequent steps.
@@ -578,7 +581,7 @@ Deploy
     export NEO4J_HOME="/var/lib/neo4j"
     export SOLR_HOME="/var/solr/data"
     export SOLR_CONF="/opt/solr/server/etc"
-    export TOMCAT_HOME="/usr/share/tomcat7"
+    export TOMCAT_DATA=`catalina -h | grep CATALINA_BASE | grep -oE '[^[:blank:]]+$'`
     export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
     ```
 
@@ -611,8 +614,8 @@ Deploy
     ```
     tar czf solr-conf-v4.tar.gz -C $SOLR_CONF `(cd $SOLR_CONF; ls)`
     tar czf solr-data-v4.tar.gz -C $SOLR_DATA `(cd $SOLR_DATA; ls)`
-    tar czf webapps-v4.tar.gz -C $TOMCAT_HOME/webapps \
-        `(cd $TOMCAT_HOME/webapps; ls *.war)`
+    tar czf webapps-v4.tar.gz -C $TOMCAT_DATA/webapps \
+        `(cd $TOMCAT_DATA/webapps; ls *.war)`
     cp /usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
        ReactomePathways_v5.gmt
     ```
@@ -622,8 +625,8 @@ Deploy
     sudo -u neo4j tar xf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB
     sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
     sudo -u solr tar xf solr-data.tar.gz -C $SOLR_DATA
-    sudo -u tomcat cp *.war $TOMCAT_HOME/webapps
-    (cd $TOMCAT_HOME/webapps; \
+    sudo -u tomcat cp *.war $TOMCAT_DATA/webapps
+    (cd $TOMCAT_DATA/webapps; \
      sudo -u tomcat rm ROOT.war;
      sudo -u tomcat mv NursaService.war ROOT.war)
     sudo -u tomcat mkdir -p $REACTOME_HOME/Website/static/download/55
