@@ -623,6 +623,9 @@ Deploy
     sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
     sudo -u solr tar xf solr-data.tar.gz -C $SOLR_DATA
     sudo -u tomcat cp *.war $TOMCAT_HOME/webapps
+    (cd $TOMCAT_HOME/webapps; \
+     sudo -u tomcat rm ROOT.war;
+     sudo -u tomcat mv NursaService.war ROOT.war)
     sudo -u tomcat mkdir -p $REACTOME_HOME/Website/static/download/55
     sudo -u tomcat tar xf diagram.tar.gz \
                        -C $REACTOME_HOME/Website/static/download/55
@@ -633,6 +636,8 @@ Deploy
                       /usr/local/gkb/GKB/scripts/release/WebELVTool
     sudo -u tomcat cp analysis_v55.bin $REACTOME_HOME/AnalysisService/input
     ```
+
+    *Note* the `NursaService` webapp must be renamed to `ROOT`.
 
 41. Enable the Reactome graph database:
     ```
