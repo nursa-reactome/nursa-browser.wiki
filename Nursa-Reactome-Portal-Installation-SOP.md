@@ -411,6 +411,9 @@ Build
      cp $HOME/nursa_5/interactors_v55.db .; \
      rm interactors.db; ln -s interactors_v55.db interactors.db)
     ```
+    *Note*: the interactors might no longer be necessary as of August 2018. However,
+    we include this step because `interactors.db` still exists at the given location
+    on the release servers.
 
 82. <a name="build-analysis-core"></a>
     Copy the existing analysis database from the release server:
