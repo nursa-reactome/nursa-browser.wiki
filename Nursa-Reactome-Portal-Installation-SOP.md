@@ -686,7 +686,12 @@ Deploy
     necessary. For example, run `neo4j version` to see the current version
     and `sudo yum update neo4j` to update the version.
 
-46. Restart the services:
+46. If there has been a change to the NursaService dataset response format,
+    then clear the dataset cache:
+
+        sudo -u tomcat rm -r $REACTOME_HOME/nursa/dataset/*
+
+47. Restart the services:
     ```
     sudo service neo4j start
     sudo service solr start
