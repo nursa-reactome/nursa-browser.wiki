@@ -387,7 +387,7 @@ Build
 65. Move the `diagram-converter` output to the install location:
 
         mv $HOME/path/to/nursa-reactome/diagram-converter/target/* \ 
-           $REACTOME_HOME/Website/static/download/55/fireworks
+           $REACTOME_HOME/Website/static/download/55/diagrams
 
 71. Make an Eclipse Java run configuration for the
     `fireworks-layout` `org.reactome.server.fireworks.Main`
