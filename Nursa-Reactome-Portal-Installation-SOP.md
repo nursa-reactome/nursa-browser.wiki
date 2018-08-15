@@ -40,10 +40,16 @@ Build
 -----
 
 1. Clone all of the [Nursa Reactome](https://github.com/nursa-reactome)
-   GitHub projects. The Nursa Reactome repository forks
-   selected [Reactome](https://github.com/reactome)
+   GitHub projects as well as the [Reactome](https://github.com/reactome)
+   `CuratorTool` project.
+
+   The Nursa Reactome repository forks selected
+   [Reactome](https://github.com/reactome)
    and [Reactome PWP](https://github.com/reactome-pwp)
    projects and adds Nursa-specific projects.
+
+   The `CuratorTool` is only used for creating a slice in this
+   SOP.
 
    Since base Reactome projects usually do not apply git version
    tags and volatile projects occasionally disappear entirely
