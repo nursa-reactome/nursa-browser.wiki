@@ -289,7 +289,7 @@ Build
     ```
 
     *Caution*: Be sure to include the `gk_central` database
-    argument.
+    `mysql` argument.
 
 52. Delete the `gk_central` SQL from the staging area, since it
     is no longer used:
