@@ -91,10 +91,23 @@ Build
    in this wiki. The profiles defined in that template are used
    in the example Maven builds below.
     
-    *Note*: the profile properties often change with new releases and
-    the project README documentation usually lags the changes.
-    See the template for more information.
+   *Note*: the profile properties often change with new releases and
+   the project README documentation usually lags the changes.
+   See the template for more information.
 
+6. Update the forked projects, if necessary, by navigating
+   to eachope forked project in a console window and
+   pulling the fork source. For `reactome` projects, execute:
+
+       git pull reactome master
+   
+   For `reactome-pwp` projects, execute:
+
+       git pull reactome-pwp master
+
+   The fork source can be determined by examining the Git
+   configuration printed by `git config -l`.
+   
 11. Build and install the GSEA jar file as described in the
     `gsea-desktop` project README. This file is a prerequisite
     for the `gsea-server` build in the next step.
