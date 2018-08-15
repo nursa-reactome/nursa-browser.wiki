@@ -11,7 +11,7 @@ Portal.
 
 * Solr version 7.2.1
 
-* User `me`, group `us`, password `mine` at host `our.org`
+* User `me`, group `us`, password `mine`, host `our.org`
 
 * Curation server `curation.our.org`
 
