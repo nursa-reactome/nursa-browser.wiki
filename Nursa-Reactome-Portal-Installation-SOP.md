@@ -350,6 +350,14 @@ Build
     configuration in Eclipse.
 
 59. Close the CuratorTool, if necessary.
+
+60. Confirm that the `graph-importer` `pom.xml` `neo4j.version`
+    property is the same as your installed Neo4j version.
+    If not, then visit the
+    [Neo4j Download](https://neo4j.com/download-center/#releases)
+    page and install the version that matches at least the
+    leading *major.minor* portion of the `graph-importer`
+    version.
  
 61. Open a console on the `graph-importer` project and
     build the graph database:
