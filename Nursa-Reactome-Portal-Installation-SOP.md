@@ -40,16 +40,12 @@ Build
 -----
 
 1. Clone all of the [Nursa Reactome](https://github.com/nursa-reactome)
-   GitHub projects as well as the [Reactome](https://github.com/reactome)
-   `CuratorTool` project.
+   GitHub projects.
 
    The Nursa Reactome repository forks selected
    [Reactome](https://github.com/reactome)
    and [Reactome PWP](https://github.com/reactome-pwp)
    projects and adds Nursa-specific projects.
-
-   The `CuratorTool` is only used for creating a slice in this
-   SOP.
 
    Since base Reactome projects usually do not apply git version
    tags and volatile projects occasionally disappear entirely
@@ -108,9 +104,25 @@ Build
    The fork source can be determined by examining the Git
    configuration printed by `git config -l`.
    
-11. Build and install the GSEA jar file as described in the
+10. Build and install the GSEA jar file as described in the
     `gsea-desktop` project README. This file is a prerequisite
     for the `gsea-server` build in the next step.
+   
+11. If you need to update the source code for a new release
+    of an existing project set-up, then pull the changes from
+    each Reactome base followed by the Nursa fork:
+
+        (cd $HOME/path/to/nursa-reactome; \
+         for d in *; \
+         do echo "Updating $d..."; \
+            (cd $d; \
+             remote=`git config -l | \
+                     grep -Eo 'remote.reactome(-pwp)?\.url' | \
+                     grep -Eo 'reactome(-pwp)?'`; \
+             [ -n "$remote" ] && git pull $remote master;
+             git pull); \
+            echo "Updated $d."; \
+          done)
 
 12. Open a console on the local repository location and build
     the following projects in reverse dependency order:
