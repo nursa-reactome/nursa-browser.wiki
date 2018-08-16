@@ -124,6 +124,10 @@ Build
             echo "Updated $d."; \
           done)
 
+    The `remote` temp variable is set to `reactome`, `reactome-pwp`
+    or an empty string depending on whether the project is forked
+    from `reactome`, `reactome-pwp` or is unforked, resp.
+
 12. Open a console on the local repository location and build
     the following projects in reverse dependency order:
 
