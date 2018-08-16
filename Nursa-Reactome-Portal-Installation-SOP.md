@@ -192,14 +192,20 @@ Build
          -Dversion=3.0 -Dpackaging=jar)
     ```
 
-14. Create a `spring-boot:run` `Run` configuration for the
+14. Create a `tomcat7:run` `Run` configuration for the
     [GSEA Service](https://github.com/nursa-reactome/gsea-service)
     and [Nursa Service](https://github.com/nursa-reactome/nursa-service)
     projects, as desribed in the README files.
 
 15. cd to the `nursa-reactome/CuratorTool` repository.
 
-16. Copy `slicingTool.prop.template` to `slicingTool.prop` and
+16. <a name="build_slicing_run"></a>
+    Create a `CuratorTool` Eclipse Java run configuration with
+    main class `org.gk.slicing.SlicingEngine` and VM argument
+    `-Xmx8G`. Add the `slicingTool`
+    project to the run configuration classpath.
+
+17. Copy `slicingTool.prop.template` to `slicingTool.prop` and
     modify it to reflect your settings, e.g:
 
         dbHost=localhost
@@ -218,12 +224,6 @@ Build
     The version numbers reflect the target release.
     Set the `lastReleaseDate` to the previous `releaseDate` and
     the `releaseDate` to the current date.
-
-17. <a name="build_slicing_run"></a>
-    Create a `CuratorTool` Eclipse Java run configuration with
-    main class `org.gk.slicing.SlicingEngine` and VM argument
-    `-Xmx8G`. Add the `slicingTool`
-    project to the run configuration classpath.
 
 21. Install MySQL locally, if necessary, and grant all
     access to your userid, `me` in this example.
@@ -313,7 +313,7 @@ Build
     gunzip $HOME/nursa_5/gk_central.sql.gz
     ```
 
-51. Create and import the slicing input MySQL database:
+51. Create and import the `gk_central` slicing input MySQL database:
     ```
     mysqladmin --user=me --password=mine create gk_central
     mysql --user=me --password=mine \
@@ -348,22 +348,12 @@ Build
     * Change the _doRelease flag to `true` and answer yes in the propagation pop-up
     * Select Database > Check In
 
-55. Download the pathway topics to `$HOME/nursa_5/reactome_topics.txt`.
-    Ask a curator for the location of the topics file for the target Reactome
-    release.
+55. Review the base Reactome pathway topics to determine if any should be added to 
+    the `CuratorTool` `nursa_topics.txt`. Only human top-level pathways should be
+    added. Ask a curator for the location of the topics file for the target Reactome
+    release. The first `nursa_topics.txt` should be `Signaling by Nuclear Receptors`. 
 
-56. Prepend the top-level Nursa pathway:
-
-        (cd $HOME/nursa_5; \
-         echo '9006931 Signaling by Nuclear Receptors' | \
-         cat - reactome_topics.txt >nursa_topics.txt)
-
-    where `9006931` is the NR signaling pathway DB_ID shown
-    in the Curator Tool (change if necessary).
-
-57. <a name="build-slicing-step"></a>
-    Modify `slicingTool/slicingTool.prop` with the following
-    settings:
+57. Modify `slicingTool/slicingTool.prop` as necessary, e.g.:
 
         dbHost=localhost
         dbName=gk_central
