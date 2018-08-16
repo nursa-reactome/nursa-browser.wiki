@@ -197,36 +197,33 @@ Build
     and [Nursa Service](https://github.com/nursa-reactome/nursa-service)
     projects, as desribed in the README files.
 
-15. Clone the `Reactome/CuratorTool` repository into your
-    local workspace. `CuratorTool` is a large repository,
-    but we will only use a small portion of it to set up
-    the slicing tool in the next step.
+15. cd to the `nursa-reactome/CuratorTool` repository.
 
-    _Note_: this is a stop-gap measure until the `slicingTool`
-    project has a self-contained Maven build.  
-
-16. <a name="build_slicing_run"></a>
-    Create a `CuratorTool` Eclipse Java run configuration with
-    main class `org.gk.slicing.SlicingEngine` and VM argument
-    `-Xmx8G`. Add the `slicingTool`
-    project to the run configuration classpath.
-
-17. Copy `slicingTool/slicingTool.prop.template` to
-    `slicingTool/slicingTool.prop` and modify it per the
-    file instructions with the following settings:
+16. Copy `slicingTool.prop.template` to `slicingTool.prop` and
+    modify it to reflect your settings, e.g:
 
         dbHost=localhost
         dbUser=me
         dbPwd=mine
         slicingDbHost=localhost
+        slicingDbName=nursa_5
+        releaseNumber=5
         slicingDbUser=me
         slicingDbPwd=mine
         slicingDbPort=3306
+        speciesFileName=nursa_species.txt
+        releaseTopicsFileName=nursa_topics.txt
         isInDev=true
 
-    The database names and release information will be
-    added in the [Build slicing](#build-slicing-step)
-    step below.
+    The version numbers reflect the target release.
+    Set the `lastReleaseDate` to the previous `releaseDate` and
+    the `releaseDate` to the current date.
+
+17. <a name="build_slicing_run"></a>
+    Create a `CuratorTool` Eclipse Java run configuration with
+    main class `org.gk.slicing.SlicingEngine` and VM argument
+    `-Xmx8G`. Add the `slicingTool`
+    project to the run configuration classpath.
 
 21. Install MySQL locally, if necessary, and grant all
     access to your userid, `me` in this example.
