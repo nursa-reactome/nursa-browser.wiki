@@ -529,14 +529,17 @@ Build
 
          tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
-115. Copy the diagram and fireworks files to the staging static bundle:
-     
-         tar czf $HOME/nursa_5/diagram.tar.gz \
-             -C $REACTOME_HOME/Website/static/download/55 ehld diagram
+115. Bundle the diagram and fireworks files:
+     ```
+     tar czf diagram.tar.gz \
+         -C $REACTOME_HOME/Website/static/download/5 diagram
+     tar czf fireworks.tar.gz \
+         -C $REACTOME_HOME/Website/static/download/5 fireworks
+     ```
 
 116. Archive the staging bundle for posterity:
 
-        (cd $HOME/path/to/backups; tar czf nursa-v5.tar.gz -C $HOME/nursa_5)
+        tar czf $HOME/path/to/backups/nursa-v5.tar.gz -C $HOME nursa_5
 
 Deploy
 ------
