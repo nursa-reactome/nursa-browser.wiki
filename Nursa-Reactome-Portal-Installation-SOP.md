@@ -177,7 +177,7 @@ Build
       which are conveniences unmerged with the base Reactome
       repository.
 
-    * The `slicingTool` fork includes a `topics.txt` file
+    * The `CuratorTool` fork includes slicing configuration files
       tailored for the Nursa Reactome portal.
 
     * The remaining projects are not installed because they
