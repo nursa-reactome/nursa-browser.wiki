@@ -135,20 +135,28 @@ Build
          mvn clean package -U -P development,neo4j,solr,content)
         (cd content-service; \
          mvn clean package -U -P development,neo4j,solr,content,content-service)
+        (cd data-content; mvn clean package -U)
         (cd graph-importer; mvn clean package -U)
         (cd diagram-converter; mvn clean package -U)
-        (cd fireworks-layout; mvn clean package -U)
+        (cd fireworks-layout; mvn clean install -U)
+        (cd fireworks; mvn clean install -U)
         (cd search-indexer; mvn clean package -U)
         (cd nursa-model; mvn clean install -U)
         (cd nursa-service; mvn clean package -U -P development,solr,nursa)
         (cd analysis-core; mvn clean install -U)
         (cd analysis-service; mvn clean package -U -P analysis-service)
-        (cd gsea-model; mvn clean install -U)
         (cd gsea-desktop; mvn clean install -U)
+        (cd gsea-model; mvn clean install -U)
         (cd gsea-service; mvn clean package -U -P gsea)
         (cd widgets; mvn clean install -U)
         (cd browser; mvn clean install -U)
         (cd nursa_browser; mvn clean package -U)
+
+    Local dependency projects are installed to the local
+    Maven repository cache in order to pick up Nursa
+    modifications. Local services and the browser are
+    packaged without install, since they are run locally
+    and do not need to be exported to a EBI Maven repository.
 
     Alternatively, run the builds in Eclipse by creating
     `Run` configurations with the appropriate Maven goals.
