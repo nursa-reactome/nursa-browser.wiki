@@ -150,7 +150,7 @@ Build
         (cd gsea-service; mvn clean package -U -P gsea)
         (cd widgets; mvn clean install -U)
         (cd browser; mvn clean install -U)
-        (cd nursa_browser; mvn clean package -U)
+        (cd nursa-browser; mvn clean package -U)
 
     Local dependency projects are installed to the local
     Maven repository cache in order to pick up Nursa
