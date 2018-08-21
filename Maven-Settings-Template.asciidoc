@@ -23,9 +23,11 @@
     <profile>
       <id>development</id>
       <properties>
-          <!-- Development passwords -->
-          <neo4j.password>mine</neo4j.password>
-          <solr.password>mine</solr.password>
+        <!-- Development passwords -->
+        <neo4j.password>mine</neo4j.password>
+        <solr.password>mine</solr.password>
+        <!-- Development ports -->
+        <analysis.server.port>8181</analysis.server.port>
       </properties>
     </profile>
     <profile>
@@ -34,7 +36,10 @@
           <!-- Production passwords -->
           <neo4j.password>mine</neo4j.password>
           <solr.password>mine</solr.password>
-      </properties>
+          <!-- Analysis reporting -->
+          <report.user>me</report.user>
+          <report.password>mine</report.password>
+     </properties>
     </profile>
     <profile>
       <id>neo4j</id>
@@ -59,6 +64,21 @@
       </properties>
     </profile>
     <profile>
+      <id>mail</id>
+      <properties>
+          <!-- Mail Configuration, using FakeSMTP -->
+          <!-- Properties are ready to use GMail, etc. -->
+          <mail.host>localhost</mail.host>
+          <mail.port>8081</mail.port>
+          <mail.username>nobody</mail.username>
+          <mail.password>nohow</mail.password>
+          <mail.enable.auth>false</mail.enable.auth>
+          <mail.error.dest>nobody@test.com</mail.error.dest>
+          <mail.support.dest>nobody@test.com</mail.support.dest>
+          <mail.to>me@us.org</mail.to>
+      </properties>
+    </profile>
+    <profile>
       <id>content</id>
       <properties>
           <!-- Interators Database -->
@@ -72,33 +92,12 @@
           <logging.dir>/usr/local/reactome/search</logging.dir>
           <logging.database>${logging.dir}/search.db</logging.database>
 
-          <!-- Mail Configuration, using FakeSMTP -->
-          <!-- Properties are ready to use GMail, etc. -->
-          <mail.host>localhost</mail.host>
-          <mail.port>8081</mail.port>
-          <mail.username>nobody</mail.username>
-          <mail.password>nohow</mail.password>
-          <mail.enable.auth>false</mail.enable.auth>
-          <mail.error.dest>nobody@test.com</mail.error.dest>
-          <mail.support.dest>nobody@test.com</mail.support.dest>
-          <mail.to>me@us.org</mail.to>
-
           <!-- Reactome Server to query header and footer -->
-          <template.server>http://reactomedev.oicr.on.ca/</template.server>
+          <template.server>https://reactome.org/</template.server>
       </properties>
     </profile>
     <profile>
-      <id>content-service</id>
-      <!--
-       Note: the place-holders in content-service src/main/resources/service.properties
-       must be defined in either the content or the content-service profile. These
-       properties sometimes change without warning in the Reactome builds and are
-       typically undocumented. Appropriate property values can usually be ascertained
-       by examining the standard Reactome release server deployment file
-       /var/lib/tomcat7/webapps/ContentService/WEB-INF/classes/services.properties.
-       If a property is missing in the local content-service, it will usually result in
-       a server start circular dependency error. Happy hunting!
-        -->
+      <id>static</id>
       <properties>
           <!-- Interactor custom folder -->
           <tuples.custom.folder>/usr/local/reactome/ContentService/custom</tuples.custom.folder>
@@ -108,14 +107,11 @@
           <psicquic.resources.cache.cron>0 */59 * * * *</psicquic.resources.cache.cron>
            -->
  
-          <!-- PPTX Exporter -->
-          <diagram.json.folder>/usr/local/reactome/diagram/static</diagram.json.folder>
-          <diagram.exporter.temp.folder>/usr/local/reactome/diagram/exporter</diagram.exporter.temp.folder>
-
           <!-- AOP: Do not enable. -->
           <aop.enabled>false</aop.enabled>
           
-          <!-- Undocumented but required content-service build properties. -->
+          <diagram.json.folder>/usr/local/reactome/diagram/static</diagram.json.folder>
+          <diagram.exporter.temp.folder>/usr/local/reactome/diagram/exporter</diagram.exporter.temp.folder>
           <ehld.folder>
               /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld
           </ehld.folder>
@@ -123,18 +119,44 @@
               /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld/svgsummary.txt
           </svg.summary.file>
       </properties>
+     </profile>
+     <profile>
+       <id>content-service</id>
+       <!--
+        Note: the place-holders in content-service src/main/resources/service.properties
+        must be defined in either the content or the content-service profile. These
+        properties sometimes change without warning in the Reactome builds and are
+        typically undocumented. Appropriate property values can usually be ascertained
+        by examining the standard Reactome release server deployment file
+        /var/lib/tomcat7/webapps/ContentService/WEB-INF/classes/services.properties.
+        If a property is missing in the local content-service, it will usually result in
+        a server start circular dependency error. Happy hunting!
+        -->
+      <properties>
+          <!-- Interactor custom folder -->
+          <tuples.custom.folder>/usr/local/reactome/ContentService/custom</tuples.custom.folder>
+          <!--
+           The psicquic cron is not enabled for the Nursa Reactome portal
+          <psicquic.resources.cache.cron>0 */59 * * * *</psicquic.resources.cache.cron>
+           -->
+          <!-- AOP should not be enabled. -->
+          <aop.enabled>false</aop.enabled>
+       </properties>
     </profile>
     <profile>
         <id>analysis-service</id>
         <properties>
             <!-- Analysis -->
+            <!-- Note: the first two will eventually replace the second two. -->
             <analysis.structure.file>/usr/local/reactome/analysis/data/analysis.bin</analysis.structure.file>
             <analysis.result.root>/usr/local/reactome/analysis/temp</analysis.result.root>
+            <analysis.data.file>/usr/local/reactome/AnalysisService/input/analysis.bin</analysis.data.file>
+            <analysis.data.tmp>/usr/local/reactome/AnalysisService/temp</analysis.data.tmp>
             <analysis.report.log>/usr/local/reactome/analysis/report</analysis.report.log>
             <!-- Logging -->
             <log4j.root>/usr/local/reactome/analysis/log</log4j.root>
             <!-- Reactome Server to query header and footer -->
-            <template.server>http://reactomedev.oicr.on.ca/</template.server>
+            <template.server>https://reactome.org/</template.server>
         </properties>
     </profile>
   </profiles>
