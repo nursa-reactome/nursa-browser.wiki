@@ -79,6 +79,19 @@
       </properties>
     </profile>
     <profile>
+      <id>static</id>
+      <properties>
+        <diagram.json.folder>/usr/local/reactome/diagram/static</diagram.json.folder>
+        <diagram.exporter.temp.folder>/usr/local/reactome/diagram/exporter</diagram.exporter.temp.folder>
+        <ehld.folder>
+            /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld
+        </ehld.folder>
+        <svg.summary.file>
+            /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld/svgsummary.txt
+        </svg.summary.file>
+      </properties>
+    </profile>
+    <profile>
       <id>content</id>
       <properties>
           <!-- Interators Database -->
@@ -96,30 +109,6 @@
           <template.server>https://reactome.org/</template.server>
       </properties>
     </profile>
-    <profile>
-      <id>static</id>
-      <properties>
-          <!-- Interactor custom folder -->
-          <tuples.custom.folder>/usr/local/reactome/ContentService/custom</tuples.custom.folder>
-
-          <!--
-           The psicquic cron is not enabled for the Nursa Reactome portal
-          <psicquic.resources.cache.cron>0 */59 * * * *</psicquic.resources.cache.cron>
-           -->
- 
-          <!-- AOP: Do not enable. -->
-          <aop.enabled>false</aop.enabled>
-          
-          <diagram.json.folder>/usr/local/reactome/diagram/static</diagram.json.folder>
-          <diagram.exporter.temp.folder>/usr/local/reactome/diagram/exporter</diagram.exporter.temp.folder>
-          <ehld.folder>
-              /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld
-          </ehld.folder>
-          <svg.summary.file>
-              /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld/svgsummary.txt
-          </svg.summary.file>
-      </properties>
-     </profile>
      <profile>
        <id>content-service</id>
        <!--
