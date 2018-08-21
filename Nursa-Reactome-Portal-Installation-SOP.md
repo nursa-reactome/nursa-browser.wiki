@@ -210,8 +210,7 @@ Build
 16. <a name="build_slicing_run"></a>
     Create a `CuratorTool` Eclipse Java run configuration with
     main class `org.gk.slicing.SlicingEngine` and VM argument
-    `-Xmx8G`. Add the `slicingTool`
-    project to the run configuration classpath.
+    `-Xmx8G`.
 
 17. Copy `slicingTool.prop.template` to `slicingTool.prop` and
     modify it to reflect your settings, e.g:
@@ -510,7 +509,23 @@ Build
 
 104. Populate the Solr `nursa` index as described in the `nursa-indexer` README.
 
-105. Verify the application.
+105. <a name="verify-step"></a>
+     Verify the application. If changes were made, commit the changes and push
+     them to the respective GitHub repositories. Check that all changes have been
+     pushed as follows:
+         cd $HOME/path/to/nursa-reactome
+         for d in *; \
+           do echo $d:; (cd $d; git status | grep master); echo ""; \
+         done
+
+     All committed but unpushed project changes can be pushed as follows:
+
+         cd $HOME/path/to/nursa-reactome
+         for d in *; \
+           do echo $d:; \
+           (cd $d; git status | grep -q 'branch is ahead' && git push); \
+           echo ""; \
+         done
 
 111. <a name="bundle-release-steps"></a>
      cd to the workstation staging directory `$HOME/nursa_5`.
@@ -739,14 +754,16 @@ Deploy
     sudo service tomcat7 start
     ```
 
-50. Once the release is verified, cd in a workstation
+50. Once the release is verified, double-check that pending
+    changes have been committed and pushed as described in
+    the [verify](#verify-step) step. cd in a workstation
     console to each local `nursa-reactome` project, commit
     any pending changes on the master branch, tag the source
     as `nursa-v5` (`git tag nursa-v5`) and update the
     GitHub repository (`git push; git push --tags`). If,
     and only if, you are confident that all projects are
     committed and ready to be tagged, then you can do this
-    as follows:
+    in one command as follows:
     ```
     for d in $HOME/path/to/nursa-reactome/*; \
     do (cd $d; git tag nursa-v5; git push; git push --tags); \
