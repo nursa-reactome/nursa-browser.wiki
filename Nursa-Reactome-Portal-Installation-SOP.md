@@ -147,7 +147,7 @@ Build
         (cd analysis-service; mvn clean package -U -P analysis-service)
         (cd gsea-desktop; mvn clean install -U)
         (cd gsea-model; mvn clean install -U)
-        (cd gsea-service; mvn clean package -U -P gsea)
+        (cd gsea-service; mvn clean package -U -P gsea -DskipTests)
         (cd widgets; mvn clean install -U)
         (cd browser; mvn clean install -U)
         (cd nursa-browser; mvn clean package -U)
@@ -165,8 +165,8 @@ Build
 
     Packages can be rebuilt by prepending the Maven `clean` goal.
 
-    The server deployment substitutes the `production` goal for
-    the `development` goal above.
+    For a production deployment, replace the `development` goal
+    with `production` above.
 
     Notes:
 
