@@ -214,19 +214,20 @@ Build
 
 17. Copy `slicingTool.prop.template` to `slicingTool.prop` and
     modify it to reflect your settings, e.g:
-
-        dbHost=localhost
-        dbUser=me
-        dbPwd=mine
-        slicingDbHost=localhost
-        slicingDbName=nursa_5
-        releaseNumber=5
-        slicingDbUser=me
-        slicingDbPwd=mine
-        slicingDbPort=3306
-        speciesFileName=nursa_species.txt
-        releaseTopicsFileName=nursa_topics.txt
-        isInDev=true
+    ````
+    dbHost=localhost
+    dbUser=me
+    dbPwd=mine
+    slicingDbHost=localhost
+    slicingDbName=nursa_5
+    releaseNumber=5
+    slicingDbUser=me
+    slicingDbPwd=mine
+    slicingDbPort=3306
+    speciesFileName=nursa_species.txt
+    releaseTopicsFileName=nursa_topics.txt
+    isInDev=true
+    ````
 
     The version numbers reflect the target release.
     Set the `lastReleaseDate` to the previous `releaseDate` and
@@ -237,12 +238,12 @@ Build
 
 22. Open an editor on the `$MYSQL_HOME/my.cnf` configuration
     file and add the following:
+    ```
+    [mysqld]
+    max_allowed_packet=500M
+    ````
 
-        [mysqld]
-        max_allowed_packet=500M
-
-    This setting is required for the
-    [slicing step](#build-slicing-step).
+    This setting is required for the [slicing step](#build-slicing-step).
 
 23. Restart MySQL.
 
@@ -273,12 +274,13 @@ Build
     step, which doesn't work on a local workstation build.
 
 31. Edit $HOME/.bashrc and add the following root environment variables:
-
-        export MYSQL_HOME="/usr/local/opt/mysql"
-        export SOLR_HOME="/var/solr/data"
-        export SOLR_CONF="/usr/local/solr/server/etc"
-        export TOMCAT_DATA=`"/usr/local/tomcat7"
-        export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
+    ```
+    export MYSQL_HOME="/usr/local/opt/mysql"
+    export SOLR_HOME="/var/solr/data"
+    export SOLR_CONF="/usr/local/solr/server/etc"
+    export TOMCAT_DATA=`"/usr/local/tomcat7"
+    export REACTOME_HOME="/usr/local/reactomes/Reactome/production"
+    ````
 
     `TOMCAT_DATA` is the tomcat deployment location. For some
     installations, this is the value of the tomcat `CATALINA_BASE`
@@ -305,9 +307,10 @@ Build
 
 42. `ssh` into the Reactome Nursa curation server and export
     the curation snapshot database:
-
-        mysqldump --user=me --password=mine gk_central >gk_central.sql
-        gzip gk_central.sql
+    ````
+    mysqldump --user=me --password=mine gk_central >gk_central.sql
+    gzip gk_central.sql
+    ````
 
     Substitute the appropriate curation user and password for
     this database.
@@ -361,15 +364,16 @@ Build
     release. The first `nursa_topics.txt` should be `Signaling by Nuclear Receptors`. 
 
 57. Modify `slicingTool/slicingTool.prop` as necessary, e.g.:
-
-        dbHost=localhost
-        dbName=gk_central
-        dbUser=me
-        dbPwd=mine
-        slicingDbName=nursa_5
-        releaseTopicsFileName=nursa_topics.txt
-        releaseDate=2018-04-01
-        lastReleaseDate=2018-01-01
+    ````
+    dbHost=localhost
+    dbName=gk_central
+    dbUser=me
+    dbPwd=mine
+    slicingDbName=nursa_5
+    releaseTopicsFileName=nursa_topics.txt
+    releaseDate=2018-04-01
+    lastReleaseDate=2018-01-01
+    ````
 
     _Note_: the last release date is the date of the prior
     curation snapshot. This is important to get right because
@@ -399,9 +403,10 @@ Build
 
 62. Copy the new database to the standard Reactome graph
     database location:
-
-        mkdir -p $REACTOME_HOME/GraphDB
-        cp -R target/nursa.graphdb.v5 $REACTOME_HOME/GraphDB
+    ````
+    mkdir -p $REACTOME_HOME/GraphDB
+    cp -R target/nursa.graphdb.v5 $REACTOME_HOME/GraphDB
+    ````
 
 63. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
@@ -511,21 +516,23 @@ Build
 
 105. <a name="verify-step"></a>
      Verify the application. If changes were made, commit the changes and push
-     them to the respective GitHub repositories. Check that all changes have been
-     pushed as follows:
-         cd $HOME/path/to/nursa-reactome
-         for d in *; \
-           do echo $d:; (cd $d; git status | grep master); echo ""; \
-         done
-
+     them to the respective GitHub repositories. Check that all changes have
+     been pushed as follows:
+     ````
+     cd $HOME/path/to/nursa-reactome
+     for d in *; \
+       do echo $d:; (cd $d; git status | grep master); echo ""; \
+     done
+     ````
      All committed but unpushed project changes can be pushed as follows:
-
-         cd $HOME/path/to/nursa-reactome
-         for d in *; \
-           do echo $d:; \
-           (cd $d; git status | grep -q 'branch is ahead' && git push); \
-           echo ""; \
-         done
+     ````
+     cd $HOME/path/to/nursa-reactome
+     for d in *; \
+       do echo $d:; \
+          (cd $d; git status | grep -q 'branch is ahead' && git push); \
+         echo ""; \
+     done
+     ````
 
 111. <a name="bundle-release-steps"></a>
      cd to the workstation staging directory `$HOME/nursa_5`.
