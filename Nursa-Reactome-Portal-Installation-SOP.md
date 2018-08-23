@@ -61,7 +61,7 @@ Build
 
 2. Review the project README files on GitHub. Instructions
    in the README files forked from the Reactome GithHub repository
-   could be incomplete or inaccurate, but contain useful
+   are sometimes incomplete or inaccurate, but contain useful
    information.
 
    _Note_: README instructions which specify running a
@@ -640,9 +640,10 @@ Deploy
 25. Make the Reactome directories:
     ```
     sudo chmod a+w /usr/local
-    mkdir -p /usr/local/reactomes/Reactome/production/GraphDB
-    mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
-    sudo chown me:us /Users/reactome
+    sudo -u tomcat mkdir -p /usr/local/reactomes/Reactome/production/Website/static/download/55
+    sudo -u tomcat mkdir /usr/local/reactomes/Reactome/production/GraphDB
+    sudo -u tomcat mkdir -p /usr/local/reactomes/Reactome/production/ContentService/custom
+    sudo -u tomcat mkdir /usr/local/reactomes/Reactome/production/ContentService/export
     ```
 
 27. Edit $HOME/.bashrc and add the following root environment variables:
@@ -709,7 +710,7 @@ Deploy
      sudo -u neo4j ln -s nursa.graphdb.v5 graph.db)
     ```
 
-41. Eanble the interactors:
+41. Enable the interactors:
     ```
     (cd $REACTOME_HOME/ContentServices;
      sudo -u tomcat rm interactors.db; 
