@@ -83,8 +83,12 @@
     <profile>
       <id>static</id>
       <properties>
-        <diagram.json.folder>/usr/local/reactome/diagram/static</diagram.json.folder>
-        <diagram.exporter.temp.folder>/usr/local/reactome/diagram/exporter</diagram.exporter.temp.folder>
+        <diagram.json.folder>
+          /usr/local/reactomes/Reactome/production/diagram/static
+        </diagram.json.folder>
+        <diagram.exporter.temp.folder>
+          /usr/local/reactomes/Reactome/production/diagram/exporter
+        </diagram.exporter.temp.folder>
         <ehld.folder>
             /usr/local/reactomes/Reactome/production/Website/static/download/current/ehld
         </ehld.folder>
@@ -97,14 +101,15 @@
       <id>content</id>
       <properties>
           <!-- Interators Database -->
-          <interactors.SQLite>/usr/local/reactome/interactors/interactors.db</interactors.SQLite>
+          <interactors.SQLite>
+            /usr/local/reactomes/Reactome/production/interactors/interactors.db
+          </interactors.SQLite>
 
           <!-- Solr Configuration -->
-          <!-- <solr.host>http://reactomedev.oicr.on.ca/sorl:8983/solr/reactome</solr.host> -->
           <solr.host>http://localhost:8983/solr/reactome</solr.host>
 
           <!-- Logging -->
-          <logging.dir>/usr/local/reactome/search</logging.dir>
+          <logging.dir>/usr/local/reactomes/Reactome/production/search</logging.dir>
           <logging.database>${logging.dir}/search.db</logging.database>
 
           <!-- Reactome Server to query header and footer -->
@@ -125,7 +130,9 @@
         -->
       <properties>
           <!-- Interactor custom folder -->
-          <tuples.custom.folder>/usr/local/reactome/ContentService/custom</tuples.custom.folder>
+          <tuples.custom.folder>
+            /usr/local/reactomes/Reactome/production/ContentService/custom
+          </tuples.custom.folder>
           <!--
            The psicquic cron is not enabled for the Nursa Reactome portal
           <psicquic.resources.cache.cron>0 */59 * * * *</psicquic.resources.cache.cron>
@@ -139,13 +146,25 @@
         <properties>
             <!-- Analysis -->
             <!-- Note: the first two will eventually replace the second two. -->
-            <analysis.structure.file>/usr/local/reactome/analysis/data/analysis.bin</analysis.structure.file>
-            <analysis.result.root>/usr/local/reactome/analysis/temp</analysis.result.root>
-            <analysis.data.file>/usr/local/reactome/AnalysisService/input/analysis.bin</analysis.data.file>
-            <analysis.data.tmp>/usr/local/reactome/AnalysisService/temp</analysis.data.tmp>
-            <analysis.report.log>/usr/local/reactome/analysis/report</analysis.report.log>
+            <analysis.structure.file>
+              /usr/local/reactomes/Reactome/production/analysis/data/analysis.bin
+            </analysis.structure.file>
+            <analysis.result.root>
+              /usr/local/reactomes/Reactome/production/analysis/temp
+            </analysis.result.root>
+            <analysis.data.file>
+              /usr/local/reactomes/Reactome/production/AnalysisService/input/analysis.bin
+            </analysis.data.file>
+            <analysis.data.tmp>
+              /usr/local/reactomes/Reactome/production/AnalysisService/temp
+            </analysis.data.tmp>
+            <analysis.report.log>
+              /usr/local/reactomes/Reactome/production/analysis/report
+            </analysis.report.log>
             <!-- Logging -->
-            <log4j.root>/usr/local/reactome/analysis/log</log4j.root>
+            <log4j.root>
+              /usr/local/reactomes/Reactome/production/analysis/log
+            </log4j.root>
             <!-- Reactome Server to query header and footer -->
             <template.server>https://reactome.org/</template.server>
         </properties>
