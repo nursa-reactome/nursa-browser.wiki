@@ -693,7 +693,7 @@ Deploy
                        -C $REACTOME_HOME/Website/static/download/55
     sudo -u tomcat tar xf fireworks.tar.gz \
                        -C $REACTOME_HOME/Website/static/download/55
-    sudo -u tomcat cp interactors_55.db $REACTOME_HOME/ContentService
+    sudo -u tomcat cp interactors_v55.db $REACTOME_HOME/ContentService
     sudo -u tomcat mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
     sudo -u tomcat cp ReactomePathways.gmt \
                       /usr/local/gkb/GKB/scripts/release/WebELVTool
