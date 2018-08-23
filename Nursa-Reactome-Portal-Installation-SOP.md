@@ -711,7 +711,7 @@ Deploy
 
 41. Eanble the interactors:
     ```
-    (cd $REACTOME_HOME/ContentServices/interactors;
+    (cd $REACTOME_HOME/ContentServices;
      sudo -u tomcat rm interactors.db; 
      sudo -u tomcat ln -s interactors_v55.db interactors.db)
     ````
