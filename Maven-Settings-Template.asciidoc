@@ -1,10 +1,12 @@
 ```
 <!--
    This is a sample $HOME/.m2/settings.xml Reactome build configuration file.
-   It is culled from various Reactome projects and should be tailored for your
-   environment.
+   It is culled from various Reactome project README files and should be
+   tailored for your environment. The /Users/reactome settings in the README
+   files are replaced by /usr/local/reactomes/Reactome/production settings
+   consistent with deployment locations.
  
-   Note: This file is current as of July 2018. The settings defined by the
+   Note: This file is current as of August 2018. The settings defined by the
    various Reactome projects often change across Reactome releases and the
    Reactome project README documentation tends to lag. Changes are usually
    manifested as obscure run-time errors that refer indirectly to a setting
