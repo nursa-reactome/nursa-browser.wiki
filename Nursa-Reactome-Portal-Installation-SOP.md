@@ -453,9 +453,6 @@ Build
      cp $HOME/nursa_5/interactors_v55.db .; \
      rm interactors.db; ln -s interactors_v55.db interactors.db)
     ```
-    *Note*: the interactors might no longer be necessary as of August 2018. However,
-    we include this step because `interactors.db` still exists at the given location
-    on the release servers.
 
 82. <a name="build-analysis-core"></a>
     Copy the existing analysis database from the release server:
@@ -682,17 +679,7 @@ Deploy
     sudo service solr stop
     ```
 
-35. Backup the target areas:
-    ```
-    tar czf solr-conf-v4.tar.gz -C $SOLR_CONF `(cd $SOLR_CONF; ls)`
-    tar czf solr-data-v4.tar.gz -C $SOLR_DATA `(cd $SOLR_DATA; ls)`
-    tar czf webapps-v4.tar.gz -C $TOMCAT_DATA/webapps \
-        `(cd $TOMCAT_DATA/webapps; ls *.war)`
-    cp /usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
-       ReactomePathways_v5.gmt
-    ```
-
-36. Extract the files:
+35. Extract the files:
     ```
     sudo -u neo4j tar xf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB
     sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
@@ -706,6 +693,7 @@ Deploy
                        -C $REACTOME_HOME/Website/static/download/55
     sudo -u tomcat tar xf fireworks.tar.gz \
                        -C $REACTOME_HOME/Website/static/download/55
+    sudo -u tomcat cp interactors_55.db $REACTOME_HOME/ContentService
     sudo -u tomcat mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
     sudo -u tomcat cp ReactomePathways.gmt \
                       /usr/local/gkb/GKB/scripts/release/WebELVTool
@@ -714,12 +702,19 @@ Deploy
 
     *Note* the `NursaService` webapp must be renamed to `ROOT`.
 
-41. Enable the Reactome graph database:
+40. Enable the Reactome graph database:
     ```
     (cd $REACTOME_HOME/GraphDB; \
      sudo -u neo4j rm -f graph.db; \
      sudo -u neo4j ln -s nursa.graphdb.v5 graph.db)
     ```
+
+41. Eanble the interactors:
+    ```
+    (cd $REACTOME_HOME/ContentServices/interactors;
+     sudo -u tomcat rm interactors.db; 
+     sudo -u tomcat ln -s interactors_v55.db interactors.db)
+    ````
 
 42. Enable the Reactome static content:
     ```
