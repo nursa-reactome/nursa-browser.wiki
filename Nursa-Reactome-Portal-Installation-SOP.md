@@ -139,8 +139,10 @@ Build
         (cd data-content; mvn clean package -U)
         (cd graph-importer; mvn clean package -U)
         (cd diagram-converter; mvn clean package -U)
+        (cd diagram-js; mvn clean package -U)
         (cd fireworks-layout; mvn clean install -U)
         (cd fireworks; mvn clean install -U)
+        (cd fireworks-js; mvn clean package -U)
         (cd search-indexer; mvn clean package -U)
         (cd nursa-model; mvn clean install -U)
         (cd nursa-service; mvn clean package -U -P development,solr,nursa)
@@ -551,10 +553,19 @@ Build
 113. Copy the webapps to the staging area, excluding the
      base Reactome product browser:
      ```
-     for f in `ls $HOME/path/to/nursa-reactome/*/target/*.war | grep -v PathwayBrowser`; do \
-       cp $f .; \
-     done
+     cp $HOME/path/to/nursa-reactome/analysis-service/AnalysisService.war .
+     cp $HOME/path/to/nursa-reactome/content-service/ContentService.war .
+     cp $HOME/path/to/data-content/content-service/content.war .
+     cp $HOME/path/to/nursa-reactome/gsea-service/GseaService.war .
+     cp $HOME/path/to/nursa-reactome/nursa-browser/NursaBrowser.war .
+     cp $HOME/path/to/nursa-reactome/nursa-service/NursaService.war .
+     cp `ls $HOME/path/to/nursa-reactome/fireworks-js/target/fireworks*.war | tail -1` \
+        FireworksJs.war
+     cp `ls $HOME/path/to/nursa-reactome/diagram-js/target/diagram*.war | tail -1` \
+        DiagramJs.war
      ```
+     The last two commands copy the latest version of the target `.war` file
+     and rename it.
 
 114. Bundle the Neo4j graph database:
 
