@@ -589,8 +589,8 @@ Build
 
 115. Bundle the static files:
      
-         tar czf static.tar.gz \
-             -C $REACTOME_HOME/Website/static/download/55 *
+         (cd $REACTOME_HOME/Website/static/download/55; \
+          tar czf $HOME/nursa_5/static.tar.gz *)
 
 116. Archive the staging bundle for posterity:
 
@@ -713,10 +713,9 @@ Deploy
     sudo -u neo4j tar xf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB
     sudo -u solr tar xf solr-conf.tar.gz -C $SOLR_CONF
     sudo -u solr tar xf solr-data.tar.gz -C $SOLR_DATA
-    sudo -u tomcat cp *.war $TOMCAT_DATA/webapps
-    (cd $TOMCAT_DATA/webapps; \
-     sudo -u tomcat rm ROOT.war;
-     sudo -u tomcat mv NursaService.war ROOT.war)
+    sudo -u tomcat cp `ls *.war | grep -v NursaBrowser` \
+                      $TOMCAT_DATA/webapps
+    sudo -u tomcat cp NursaBrowser.war $TOMCAT_DATA/webapps/ROOT.war
     sudo -u tomcat mkdir -p $REACTOME_HOME/Website/static/download/55
     sudo -u tomcat tar xf static.tar.gz \
                        -C $REACTOME_HOME/Website/static/download/55
