@@ -594,7 +594,7 @@ Build
 
 116. Archive the staging bundle for posterity:
 
-        tar czf $HOME/path/to/backups/nursa-v5.tar.gz -C $HOME nursa_5
+         tar czf $HOME/path/to/backups/nursa-v5.tar.gz -C $HOME nursa_5
 
 Deploy
 ------
