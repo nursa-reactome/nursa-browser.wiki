@@ -61,15 +61,16 @@ Build
 
 2. Review the project README files on GitHub. Instructions
    in the README files forked from the Reactome GithHub repository
-   are sometimes incomplete or inaccurate, but contain useful
-   information.
+   are occasionally incomplete or inaccurate, e.g. the execution
+   arguments, but contain useful information.
 
    _Note_: README instructions which specify running a
    jar file with embedded dependencies,
-   e.g. `analysis-core`, are faulty due to a Maven
+   e.g. `analysis-core`, can be faulty due to a Maven
    bug. Use an Eclipse run configuration instead as shown,
    e.g., in the [Analysis Core Build](#build-analysis-core)
-   step below.
+   and [Graph Importer Build](#build-graph-importer-core)
+   steps below.
 
 3. Create local Eclipse projects using the
    `File` -> `Open Projects from File System...` pulldown menu
@@ -391,24 +392,27 @@ Build
     page and install the version that matches at least the
     leading *major.minor* portion of the `graph-importer`
     version.
+
+61. <a name="build-graph-importer-core"></a>
+    Make an Eclipse Java run configuration for the
+    `graph-importer` `org.reactome.server.graph.Main`
+    class with program arguments:
+    
+        -d nursa_5 -u me -p mine -o target/nursa.graphdb.v5
  
-61. Open a console on the `graph-importer` project and
-    build the graph database:
-
-        ./setup-graph.sh -j -t nursa_5 -u me -p mine \
-                         -d target -e nursa.graphdb.v5
-
     *Note*: If a NPE error is thrown, then ensure that the
     CuratorTool is closed and rerun.
 
-62. Copy the new database to the standard Reactome graph
+62. Run this `graph-importer` Eclipse run configuration.
+
+63. Copy the new database to the standard Reactome graph
     database location:
     ````
     mkdir -p $REACTOME_HOME/GraphDB
     cp -R target/nursa.graphdb.v5 $REACTOME_HOME/GraphDB
     ````
 
-63. Redirect the the Neo4j graph database to the standard
+64. Redirect the the Neo4j graph database to the standard
     Reactome graph database location:
     ```
     (cd $REACTOME_HOME/GraphDB; \
@@ -418,15 +422,15 @@ Build
      rm -f graph.db; ln -s $REACTOME_HOME/GraphDB/graph.db)
     ```
 
-64. Make an Eclipse Java run configuration for the
+65. Make an Eclipse Java run configuration for the
     `diagram-converter` `org.reactome.server.diagram.converter.Main`
     class with program arguments:
     
         -d mine -f nursa_5 -g me -h mine -o target
  
-64. Run the `diagram-converter` Eclipse run configuration.
+66. Run this `diagram-converter` Eclipse run configuration.
 
-65. Move the `diagram-converter` output to the install location:
+67. Move the `diagram-converter` output to the install location:
 
         mv $HOME/path/to/nursa-reactome/diagram-converter/target/* \ 
            $REACTOME_HOME/Website/static/download/55/diagrams
