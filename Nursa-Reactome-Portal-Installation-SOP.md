@@ -138,6 +138,7 @@ Build
          mvn clean package -U -P development,neo4j,solr,content,content-service)
         (cd data-content; mvn clean package -U)
         (cd graph-importer; mvn clean package -U)
+        (cd InteractorExporter; mvn clean package -U)
         (cd diagram-converter; mvn clean package -U)
         (cd diagram-js; mvn clean package -U)
         (cd fireworks-layout; mvn clean install -U)
@@ -451,7 +452,7 @@ Build
 
         mv output $REACTOME_HOME/Website/static/download/55/fireworks
 
-81. Copy the existing interactors database from the release server:
+74. Copy the existing interactors database from the release server:
     ```
     scp release.our.org:/usr/local/reactomes/Reactome/production/ContentService/interactors.db \
         $HOME/nursa_5/interactors_v55.db
@@ -460,7 +461,22 @@ Build
      rm interactors.db; ln -s interactors_v55.db interactors.db)
     ```
 
-82. <a name="build-analysis-core"></a>
+75. Make an Eclipse Java run configuration for the
+    `InteractorsExporter` `org.reactome.server.tools.interactor.exporter.Main`
+    class with program arguments:
+    
+        -h localhost -b 7474 -u neo4j -p mine -o target
+
+76. Run the `InteractorsExporter` Eclipse run configuration.
+
+77. Move the `InteractorsExporter` output to the install location:
+    ```
+    mkdir $REACTOME_HOME/Website/static/download/55/interactors
+    mv target/reactome.*.interactions.* \
+       $REACTOME_HOME/Website/static/download/55/interactors
+    ```
+
+81. <a name="build-analysis-core"></a>
     Copy the existing analysis database from the release server:
     ```
     scp release.our.org:/usr/local/reactomes/Reactome/production/AnalysisService/input/analysis_v55.bin \
@@ -476,7 +492,7 @@ Build
     problems, e.g. a Maven single-jar generator bug. The standard
     Reactome analysis database is sufficient for the Nursa portal.
 
-83. ssh into the release server and bundle the EHLD files:
+82. ssh into the release server and bundle the EHLD files:
     ```
     ssh release.our.org
     tar czf static.tar.gz \
@@ -485,7 +501,7 @@ Build
     exit
     ```
 
-84. Copy the release server EHLD files to your workstation:
+83. Copy the release server EHLD files to your workstation:
     ```
     scp release.our.org:ehld.tar.gz $HOME/nursa_5
     tar xf $HOME/nursa_5/ehld.tar.gz -C $REACTOME_HOME/Website/static/download/55
@@ -571,13 +587,10 @@ Build
 
          tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
-115. Bundle the diagram and fireworks files:
-     ```
-     tar czf diagram.tar.gz \
-         -C $REACTOME_HOME/Website/static/download/5 diagram
-     tar czf fireworks.tar.gz \
-         -C $REACTOME_HOME/Website/static/download/5 fireworks
-     ```
+115. Bundle the static files:
+     
+         tar czf static.tar.gz \
+             -C $REACTOME_HOME/Website/static/download/55 *
 
 116. Archive the staging bundle for posterity:
 
@@ -705,9 +718,7 @@ Deploy
      sudo -u tomcat rm ROOT.war;
      sudo -u tomcat mv NursaService.war ROOT.war)
     sudo -u tomcat mkdir -p $REACTOME_HOME/Website/static/download/55
-    sudo -u tomcat tar xf diagram.tar.gz \
-                       -C $REACTOME_HOME/Website/static/download/55
-    sudo -u tomcat tar xf fireworks.tar.gz \
+    sudo -u tomcat tar xf static.tar.gz \
                        -C $REACTOME_HOME/Website/static/download/55
     sudo -u tomcat cp interactors_v55.db $REACTOME_HOME/ContentService
     sudo -u tomcat mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
