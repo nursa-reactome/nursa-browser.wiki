@@ -532,7 +532,8 @@ Build
 
      This command returns a list of the redundant pathways preceded by the
      occurrence count. Note that pathway names are case-insensitive. Correct
-     the file as necessary to remove duplicates.
+     the file as necessary to remove duplicates. Duplicate pathways are
+     reported as an error in GSEA analysis.
 
 163. Copy the `ReactomePathways.gmt` file to the designated Reactome location:
      ```
