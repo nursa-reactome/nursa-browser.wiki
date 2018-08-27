@@ -199,6 +199,12 @@ Build
       are not forked because they are not modified for the Nursa
       portal and don't have a forked dependency.
 
+    * The `gsea-service` `skipTests` option prevents unit tests
+      from running. The `gsea-service` tests require a running
+      GSEA service and will therefore fail. The tests are enabled
+      by default because that was deemed preferable in a refactoring
+      to make the project simpler.
+
 22. Make and install the custom gsea Maven artifact:
     ```
     (cd $HOME/path/to/nursa-reactome/gsea-desktop;
