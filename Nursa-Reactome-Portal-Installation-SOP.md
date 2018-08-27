@@ -561,9 +561,8 @@ Build
      *Caution*: Only push these changes into the `nursa` branch.
      Do not push these changes into the  `master` branch.
      ReactomeFIVIZ uses the GSEA service `master` branch and it
-     has been deemed preferable to hard-code the property in the
-     `master` branch to whatever ReactomeFIVIZ uses rather than
-     obtaining the value from a Maven profile.
+     has been deemed preferable to set the property in the
+     `master` branch to whatever ReactomeFIVIZ uses.
 
 207. If changes were made to other projects, then commit the changes and push
      them to the respective GitHub repositories. Check that all changes have
