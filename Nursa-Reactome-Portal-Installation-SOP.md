@@ -154,7 +154,7 @@ Build
         (cd analysis-service; mvn clean package -U -P analysis-service)
         (cd gsea-desktop; mvn clean install -U)
         (cd gsea-model; mvn clean install -U)
-        (cd gsea-service; mvn clean package -U -P gsea -DskipTests)
+        (cd gsea-service; mvn clean package -U -DskipTests)
         (cd widgets; mvn clean install -U)
         (cd browser; mvn clean install -U)
         (cd nursa-browser; mvn clean package -U)
@@ -527,7 +527,7 @@ Build
 
 163. Rebuild the GSEA service project:
      ```
-     (cd $HOME/path/to/nursa-reactome/gsea-service; mvn package)
+     (cd $HOME/path/to/nursa-reactome/gsea-service; mvn package -DskipTests=true)
      ```
 
 171. Modify the Eclipse `gsea-service` project `src/main/resources/application.properties`
