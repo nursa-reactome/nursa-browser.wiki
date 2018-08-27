@@ -139,6 +139,7 @@ Build
         (cd data-content; mvn clean package -U)
         (cd graph-importer; mvn clean package -U)
         (cd InteractorExporter; mvn clean package -U)
+        (cd diagram; mvn clean package -U)
         (cd diagram-converter; mvn clean package -U)
         (cd diagram-js; mvn clean package -U)
         (cd fireworks-layout; mvn clean install -U)
@@ -192,8 +193,9 @@ Build
     * The `CuratorTool` fork includes slicing configuration files
       tailored for the Nursa Reactome portal.
 
-    * The remaining projects are not installed because they
-      are not used by other projects.
+    * The remaining `reactome` and `reactome-pwp` repositories
+      are not forked because they are not modified for the Nursa
+      portal and don't have a forked dependency.
 
 13. Make and install the custom gsea Maven artifact:
     ```
