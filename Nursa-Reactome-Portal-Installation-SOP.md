@@ -201,9 +201,10 @@ Build
 
     * The `gsea-service` `skipTests` option prevents unit tests
       from running. The `gsea-service` tests require a running
-      GSEA service and will therefore fail. The tests are enabled
-      by default because that was deemed preferable in a refactoring
-      to make the project simpler.
+      GSEA service and will therefore fail since the build does
+      not start the service. The tests are enabled by default
+      because that was deemed preferable in a refactoring to make
+      the project simpler.
 
 22. Make and install the custom gsea Maven artifact:
     ```
