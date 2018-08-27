@@ -67,13 +67,6 @@
           <nursa.api.key>my-api-key</nursa.api.key>
     </profile>
     <profile>
-      <id>gsea</id>
-      <properties>
-          <!-- The gsea-service pathways .gmt file. -->
-          <gsea.gmt.resource>ReactomePathways_human_55.gmt</gsea.gmt.resource>
-      </properties>
-    </profile>
-    <profile>
       <id>mail</id>
       <properties>
           <!-- Mail Configuration, using FakeSMTP -->
