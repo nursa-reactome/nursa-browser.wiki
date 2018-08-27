@@ -531,7 +531,8 @@ Build
          cut -f 1,1 ReactomePathways.gmt | sort -f | uniq -c | grep '^[[:space:]]*[2-9]'
 
      This command returns a list of the redundant pathways preceded by the
-     occurrence count. Correct the file as necessary to remove duplicates.
+     occurrence count. Note that pathway names are case-insensitive. Correct
+     the file as necessary to remove duplicates.
 
 163. Copy the `ReactomePathways.gmt` file to the designated Reactome location:
      ```
