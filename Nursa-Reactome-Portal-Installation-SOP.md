@@ -518,12 +518,10 @@ Build
      tar xf $HOME/nursa_5/ehld.tar.gz -C $REACTOME_HOME/Website/static/download/55
      ```
 
-161. Copy the `ReactomePathways.gmt` file:
+161. Download the Reactome release `ReactomePathways.gmt` file:
      ```
      scp release.our.org:/usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
          $HOME/nursa_5
-     mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
-     cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
      ```
 
 162. Verify that the file does not have duplicate pathways:
