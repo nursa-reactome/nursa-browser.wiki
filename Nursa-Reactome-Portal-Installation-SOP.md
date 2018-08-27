@@ -526,13 +526,26 @@ Build
      cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
      ```
 
-162. Make a redundant copy of `ReactomePathways.gmt` in the GSEA service project:
+162. Verify that the file does not have duplicate pathways:
+
+         cut -f 1,1 ReactomePathways.gmt | sort | uniq -c | grep '^[[:space:]]*[2-9]'
+
+     This command returns a list of the redundant pathways preceded by the
+     occurrence count. Correct the file as necessary to remove duplicates.
+
+163. Copy the `ReactomePathways.gmt` file to the designated Reactome location:
+     ```
+     mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
+     cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
+     ```
+     
+164. Make another copy of `ReactomePathways.gmt` in the GSEA service project:
      ```
      cp $HOME/nursa_5/ReactomePathways.gmt
         $HOME/path/to/nursa-reactome/gsea-service/ReactomePathways_human_55.gmt
      ```
 
-163. Rebuild the GSEA service project:
+165. Rebuild the GSEA service project:
      ```
      (cd $HOME/path/to/nursa-reactome/gsea-service; mvn package -DskipTests=true)
      ```
