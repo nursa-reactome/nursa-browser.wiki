@@ -524,6 +524,12 @@ Build
      cp $HOME/nursa_5/ReactomePathways.gmt
         $HOME/path/to/nursa-reactome/gsea-service/ReactomePathways_human_55.gmt
      ```
+
+163. Rebuild the GSEA service project:
+     ```
+     (cd $HOME/path/to/nursa-reactome/gsea-service; mvn package)
+     ```
+
 171. Modify the Eclipse `gsea-service` project `src/main/resources/application.properties`
      `gmtResource` setting to point to the new `.gmt` file:
 
