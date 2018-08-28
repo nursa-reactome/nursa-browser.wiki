@@ -533,19 +533,13 @@ Build
      the file as necessary to remove duplicates. Duplicate pathways are
      reported as an error in GSEA analysis.
 
-163. Copy the `ReactomePathways.gmt` file to the designated Reactome location:
-     ```
-     mkdir -p /usr/local/gkb/GKB/scripts/release/WebELVTool
-     cp $HOME/nursa_5/ReactomePathways.gmt /usr/local/gkb/GKB/scripts/release/WebELVTool
-     ```
-     
-164. Make another copy of `ReactomePathways.gmt` in the GSEA service project:
+163. Make another copy of `ReactomePathways.gmt` in the GSEA service project:
      ```
      cp $HOME/nursa_5/ReactomePathways.gmt
         $HOME/path/to/nursa-reactome/gsea-service/ReactomePathways_human_55.gmt
      ```
 
-165. Rebuild the GSEA service project:
+164. Rebuild the GSEA service project:
      ```
      (cd $HOME/path/to/nursa-reactome/gsea-service; mvn package -DskipTests=true)
      ```
