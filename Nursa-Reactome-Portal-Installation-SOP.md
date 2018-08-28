@@ -533,13 +533,22 @@ Build
      the file as necessary to remove duplicates. Duplicate pathways are
      reported as an error in GSEA analysis.
 
-163. Make another copy of `ReactomePathways.gmt` in the GSEA service project:
+163. Copy the `.gmt` file to the GSEA service project:
      ```
-     cp $HOME/nursa_5/ReactomePathways.gmt
+     cp $HOME/nursa_5/ReactomePathways.gmt \
         $HOME/path/to/nursa-reactome/gsea-service/ReactomePathways_human_55.gmt
      ```
 
-164. Rebuild the GSEA service project:
+164. Open the Eclipse `gsea-service` project
+     `src/main/resources/application.properties` file and set the `gmtResource`
+     property:
+     ```
+     gmtResource=ReactomePathways_human_55.gmt
+     ```
+
+     The file is found on the classpath.
+
+165. Rebuild the GSEA service project:
      ```
      (cd $HOME/path/to/nursa-reactome/gsea-service; mvn package -DskipTests=true)
      ```
