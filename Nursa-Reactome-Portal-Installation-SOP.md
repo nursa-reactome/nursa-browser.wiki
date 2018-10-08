@@ -111,12 +111,18 @@ Build
     checkpoint of a Reactome release.
 
     Note that this is not always the case: Reactome project
-    master branches ofte reflect prospective work-in-progress
-    changes targeted to a forthcoming release. Since the projects
-    do not tag stable checkpoints, it is recumbent on the Nursa
-    deployer to determine stable, consistent Reactome project
-    checkpoints for a target Nursa release. This often occurs
-    shortly following a public Reactome release.
+    master branches often reflect prospective work-in-progress
+    changes targeted to a forthcoming release. Furthermore,
+    changes made on a `dev` branch are often put into production.
+    Since the project do not tag stable checkpoints, it is
+    recumbent on the Nursa deployer to determine stable, consistent
+    Reactome project checkpoints for a target Nursa release. This
+    often occurs shortly following a public Reactome release.
+    Looking for a commit that updates the Maven project version
+    is also a clue. Also, check `dev` branch commits to see if
+    a recent change is likely released to production. In that
+    case, it might be desirable to pull the upstream `dev` branch
+    into the fork `master`.
 
     If you are confident that you can refresh the Nursa forks
     from the current Reactome projects, then pull the changes from
