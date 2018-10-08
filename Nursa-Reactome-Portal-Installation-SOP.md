@@ -107,14 +107,16 @@ Build
          done)
 
 13. Refresh the Nursa forks from their source, if necessary.
-    This should be done if the source project is at a stable
-    checkpoint of a Reactome release.
+    This should be done if the source project is at a stable,
+    consistent checkpoint of a Reactome release.
 
-    Note that this is not always the case: Reactome project
-    master branches often reflect prospective work-in-progress
+    Note that Reactome project `master` branches do not always
+    reflect the preferred basis for a Nursa build. Rather,
+    master branches sometimes reflect prospective work-in-progress
     changes targeted to a forthcoming release. Furthermore,
-    changes made on a `dev` branch are often put into production.
-    Since the project do not tag stable checkpoints, it is
+    production releases are sometimes made from the  `dev` branch.
+
+    Since Reactome projects do not tag release checkpoints, it is
     recumbent on the Nursa deployer to determine stable, consistent
     Reactome project checkpoints for a target Nursa release. This
     often occurs shortly following a public Reactome release.
