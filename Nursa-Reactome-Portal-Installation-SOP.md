@@ -131,10 +131,10 @@ Build
                      grep -Eo 'remote.reactome(-pwp)?\.url' | \
                      grep -Eo 'reactome(-pwp)?'`; \
              if [ -n "$remote" ]; then \
-                 git pull $remote master); \
+                 git pull $remote master; \
                  echo "Updated $d."; \
-             fi \
-          done)
+             fi) \
+         done)
 
     The `remote` temp variable is set to `reactome`, `reactome-pwp`
     or an empty string depending on whether the project is forked
