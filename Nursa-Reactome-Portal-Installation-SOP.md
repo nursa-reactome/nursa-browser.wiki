@@ -97,9 +97,43 @@ Build
     for the `gsea-service` build in the
     [Build Projects](#<a name="build_projects"></a>) step.
    
-12. If you need to update the source code for a new release
+12. Refresh the Nursa forks from their source, if necessary.
+    This should be done if the source project is at a stable
+    checkpoint of a Reactome release.
+
+    Note that this is not always the case: Reactome project
+    master branches ofte reflect prospective work-in-progress
+    changes targeted to a forthcoming release. Since the projects
+    do not tag stable checkpoints, it is recumbent on the Nursa
+    deployer to determine stable, consistent Reactome project
+    checkpoints for a target Nursa release. This often occurs
+    shortly following a public Reactome release.
+
+    If you are confident that you can refresh the Nursa forks
+    from the current Reactome projects, then pull the changes from
+    each Reactome base project followed by the Nursa fork of
+    that base project as follows:
+
+        (cd $HOME/path/to/nursa-reactome; \
+         for d in *; \
+         do echo "Updating $d..."; \
+            (cd $d; \
+             remote=`git config -l | \
+                     grep -Eo 'remote.reactome(-pwp)?\.url' | \
+                     grep -Eo 'reactome(-pwp)?'`; \
+             [ -n "$remote" ] && git pull $remote master;
+             git pull); \
+            echo "Updated $d."; \
+          done)
+
+    The `remote` temp variable is set to `reactome`, `reactome-pwp`
+    or an empty string depending on whether the project is forked
+    from `reactome`, `reactome-pwp` or is unforked, resp.
+   
+13. If you need to update the source code for a new release
     of an existing project set-up, then pull the changes from
-    each Reactome base followed by the Nursa fork:
+    each Reactome base project followed by the Nursa fork of
+    that base project:
 
         (cd $HOME/path/to/nursa-reactome; \
          for d in *; \
@@ -117,7 +151,7 @@ Build
     or an empty string depending on whether the project is forked
     from `reactome`, `reactome-pwp` or is unforked, resp.
 
-13. Change to the `gsea-service` `nursa` branch, then update and
+14. Change to the `gsea-service` `nursa` branch, then update and
     rebase any changes:
     ````
     cd gsea-service
