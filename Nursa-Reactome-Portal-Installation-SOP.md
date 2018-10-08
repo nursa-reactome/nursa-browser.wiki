@@ -97,7 +97,16 @@ Build
     for the `gsea-service` build in the
     [Build Projects](#<a name="build_projects"></a>) step.
    
-12. Refresh the Nursa forks from their source, if necessary.
+12. Pull the Nursa project changes, if necessary:
+
+        echo "Updating local Nursa repositories from the origin..."
+        (cd $HOME/path/to/nursa-reactome; \
+         for d in *; do \
+             (cd $d; git pull origin master); \
+             echo "Updated $d."; \
+         done)
+
+13. Refresh the Nursa forks from their source, if necessary.
     This should be done if the source project is at a stable
     checkpoint of a Reactome release.
 
@@ -114,37 +123,17 @@ Build
     each Reactome base project followed by the Nursa fork of
     that base project as follows:
 
+        echo "Updating local Nursa repositories from upstream..."
         (cd $HOME/path/to/nursa-reactome; \
-         for d in *; \
-         do echo "Updating $d..."; \
+         for d in *; do \
             (cd $d; \
              remote=`git config -l | \
                      grep -Eo 'remote.reactome(-pwp)?\.url' | \
                      grep -Eo 'reactome(-pwp)?'`; \
-             [ -n "$remote" ] && git pull $remote master;
-             git pull); \
-            echo "Updated $d."; \
-          done)
-
-    The `remote` temp variable is set to `reactome`, `reactome-pwp`
-    or an empty string depending on whether the project is forked
-    from `reactome`, `reactome-pwp` or is unforked, resp.
-   
-13. If you need to update the source code for a new release
-    of an existing project set-up, then pull the changes from
-    each Reactome base project followed by the Nursa fork of
-    that base project:
-
-        (cd $HOME/path/to/nursa-reactome; \
-         for d in *; \
-         do echo "Updating $d..."; \
-            (cd $d; \
-             remote=`git config -l | \
-                     grep -Eo 'remote.reactome(-pwp)?\.url' | \
-                     grep -Eo 'reactome(-pwp)?'`; \
-             [ -n "$remote" ] && git pull $remote master;
-             git pull); \
-            echo "Updated $d."; \
+             if [ -n "$remote" ]; then \
+                 git pull $remote master); \
+                 echo "Updated $d."; \
+             fi \
           done)
 
     The `remote` temp variable is set to `reactome`, `reactome-pwp`
@@ -161,8 +150,16 @@ Build
     git rebase master
     cd ..
     ````
-
     *Note*: it might be necessary to resolve merge conflicts.
+
+15. Push changes to the origin, if necessary:
+
+        echo "Pushing local changes to the origin..."; \
+        (cd $HOME/path/to/nursa-reactome; \
+         for d in *; do \
+             (cd $d; git push); \
+             echo "Pushed $d."; \
+         done)
 
 21. <a name="build_projects"></a>
     Open a console on the local repository location and build
