@@ -121,15 +121,14 @@ Build
     Reactome project checkpoints for a target Nursa release. This
     often occurs shortly following a public Reactome release.
     Looking for a commit that updates the Maven project version
-    is also a clue. Also, check `dev` branch commits to see if
-    a recent change is likely released to production. In that
-    case, it might be desirable to pull the upstream `dev` branch
-    into the fork `master`.
+    is also a clue. Also, check `dev` branch commits to discern if
+    a recent change was released into production. In that case,
+    it might be desirable to pull the Reactome `dev` branch into
+    the Nursa fork `master`.
 
     If you are confident that you can refresh the Nursa forks
-    from the current Reactome projects, then pull the changes from
-    each Reactome base project followed by the Nursa fork of
-    that base project as follows:
+    from the current Reactome projects, then pull the relevant
+    changes as follows:
 
         echo "Updating local Nursa repositories from upstream..."
         (cd $HOME/path/to/nursa-reactome; \
