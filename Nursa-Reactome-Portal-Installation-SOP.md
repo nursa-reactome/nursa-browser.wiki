@@ -157,7 +157,6 @@ Build
     git rebase master
     cd ..
     ````
-    *Note*: it might be necessary to resolve merge conflicts.
 
 15. Push changes to the origin, if necessary:
 
