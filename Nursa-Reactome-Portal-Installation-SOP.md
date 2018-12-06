@@ -412,8 +412,9 @@ Build
 
 85. Review the base Reactome pathway topics to determine if any should be added to 
     the `CuratorTool` `nursa_topics.txt`. Only human top-level pathways should be
-    added. Ask a curator for the location of the topics file for the target Reactome
-    release. The first `nursa_topics.txt` should be `Signaling by Nuclear Receptors`. 
+    added. The base Reactome pathway topics file is located on the release
+    server at `/usr/local/gkbdev/slicingTool`. The first `nursa_topics.txt` should
+    be `Signaling by Nuclear Receptors`. 
 
 91. Modify `slicingTool/slicingTool.prop` as necessary, e.g.:
     ````
