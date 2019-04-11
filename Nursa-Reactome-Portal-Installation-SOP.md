@@ -666,12 +666,12 @@ Build
 213. Copy the webapps to the staging area, excluding the
      base Reactome product browser:
      ```
-     cp $HOME/path/to/nursa-reactome/analysis-service/AnalysisService.war .
-     cp $HOME/path/to/nursa-reactome/content-service/ContentService.war .
-     cp $HOME/path/to/data-content/content-service/content.war .
-     cp $HOME/path/to/nursa-reactome/gsea-service/GseaService.war .
-     cp $HOME/path/to/nursa-reactome/nursa-browser/NursaBrowser.war .
-     cp $HOME/path/to/nursa-reactome/nursa-service/NursaService.war .
+     cp $HOME/path/to/nursa-reactome/analysis-service/target/AnalysisService.war .
+     cp $HOME/path/to/nursa-reactome/content-service/target/ContentService.war .
+     cp $HOME/path/to/data-content/content-service/target/content.war .
+     cp $HOME/path/to/nursa-reactome/gsea-service/target/GseaService.war .
+     cp $HOME/path/to/nursa-reactome/nursa-browser/target/NursaBrowser.war .
+     cp $HOME/path/to/nursa-reactome/nursa-service/target/NursaService.war .
      cp `ls $HOME/path/to/nursa-reactome/fireworks-js/target/fireworks*.war | tail -1` \
         FireworksJs.war
      cp `ls $HOME/path/to/nursa-reactome/diagram-js/target/diagram*.war | tail -1` \
