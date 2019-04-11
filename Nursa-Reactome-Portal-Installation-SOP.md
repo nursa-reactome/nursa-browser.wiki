@@ -684,12 +684,16 @@ Build
 
          tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
-215. Bundle the static files:
+215. Bundle the static web site files:
      
          (cd $REACTOME_HOME/Website/static/download/55; \
           tar czf $HOME/nursa_5/static.tar.gz *)
 
-216. Archive the staging bundle for posterity:
+216. Bundle the dataset cache:
+     
+         tar czf datasets.tar.gz -C $REACTOME_HOME/nursa datasets
+
+217. Archive the staging bundle for posterity:
 
          tar czf $HOME/path/to/backups/nursa-v5.tar.gz -C $HOME nursa_5
 
@@ -813,6 +817,8 @@ Deploy
     sudo -u tomcat cp `ls *.war | grep -v NursaBrowser` \
                       $TOMCAT_DATA/webapps
     sudo -u tomcat cp NursaBrowser.war $TOMCAT_DATA/webapps/ROOT.war
+    sudo -u tomcat mkdir -p $REACTOME_HOME/nursa
+    sudo -u tomcat tar xf datasets.tar.gz -C $REACTOME_HOME/nursa
     sudo -u tomcat mkdir -p $REACTOME_HOME/Website/static/download/55
     sudo -u tomcat tar xf static.tar.gz \
                        -C $REACTOME_HOME/Website/static/download/55
