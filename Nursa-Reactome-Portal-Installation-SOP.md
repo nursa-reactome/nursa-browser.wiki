@@ -829,7 +829,7 @@ Deploy
     sudo -u tomcat cp analysis_v55.bin $REACTOME_HOME/AnalysisService/input
     ```
 
-    *Note* the `NursaService` webapp must be renamed to `ROOT`.
+    *Note*: the `NursaService` webapp must be renamed to `ROOT`.
 
 40. Enable the Reactome graph database:
     ```
