@@ -214,7 +214,7 @@ Build
 
     Notes:
 
-    * As of March 2018, `gsea-model`, `gsea-desktop` and
+    * As of April 2019, `gsea-model`, `gsea-desktop` and
       `nursa-model` are built and installed in the local
       workstation Maven repository, since there is no shared
       Nursa Reactome repository available as yet. The `browser`
