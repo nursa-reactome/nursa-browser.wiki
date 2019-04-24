@@ -1,7 +1,7 @@
 Introduction
 ------------
 This SOP describes the steps to build and deploy the Nursa Reactome
-Portal.
+Portal (a.k.a the SPP Reactome Portal).
 
 *Note*: For illustration purposes, we assume the following environment:
 
@@ -28,6 +28,9 @@ Portal.
 * 04/01/2018 build date
 
 The instructions should be adapted as necessary to match your environment.
+
+*Note*: The Nursa project was renamed to Signaling Pathway Project (SPP)
+in late 2018. We use the legacy designation *Nursa* in this guide.
 
 *Note*: The Nursa Portal build process is largely determined by the base
 Reactome build process. That process is complicated, idiosyncratic and
