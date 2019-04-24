@@ -34,7 +34,7 @@ Reactome build process. That process is complicated, idiosyncratic and
 changeable. There is no guide like this for the base Reactome product and
 no consolidated list of changes to the base Reactome build process. Changes
 to the process sometimes result in obscure errors that must be worked through
-on a case-by-case basis. These instructions are current as of September 2018.
+on a case-by-case basis. These instructions are current as of April 2019.
 
 Build
 -----
@@ -428,9 +428,12 @@ Build
     lastReleaseDate=2018-01-01
     ````
 
-    _Note_: the last release date is the date of the prior
-    curation snapshot. This is important to get right because
-    it determines which curation changes are applied.
+    _Note_: the last release date is the date of the prior curation
+    snapshot. One place to find this is the curation server weekly
+    QA slicing configuration file at
+    `/usr/local/reactomes/Reactome/production/qa/weekly/SlicingTool/slicingTool.prop`.
+    This is important to get right because it determines which curation
+    changes are applied.
 
 92. Launch the `CurationTool` [Slicing run](#build_slicing_run)
     configuration in Eclipse.
@@ -571,20 +574,25 @@ Build
      the file as necessary to remove duplicates. Duplicate pathways are
      reported as an error in GSEA analysis.
 
-163. Copy the `.gmt` file to the GSEA service project:
+163. Copy the `.gmt` file to the GSEA and Nursa service projects:
      ```
      cp $HOME/nursa_5/ReactomePathways.gmt \
-        $HOME/path/to/nursa-reactome/gsea-service/ReactomePathways_human_55.gmt
+        $HOME/path/to/nursa-reactome/gsea-service/src/main/resources/ReactomePathways_human_55.gmt
+     cp $HOME/nursa_5/ReactomePathways.gmt \
+        $HOME/path/to/nursa-reactome/nursa-service/src/main/resources/ReactomePathways_human_55.gmt
      ```
 
-164. Open the Eclipse `gsea-service` project
-     `src/main/resources/application.properties` file and set the `gmtResource`
-     property:
+     Delete any outdated `.gmt` files.
+
+164. Open the Eclipse `gsea-service` and `nursa-service` project
+     `src/main/resources/application.properties` file and update the `gmtResource`
+     property, e.g.:
      ```
      gmtResource=ReactomePathways_human_55.gmt
      ```
 
-     The file is found on the classpath.
+     The file is copied by the build to `target/WEB-INF/classes` and thus
+     found on the classpath.
 
 165. Rebuild the GSEA service project:
      ```
