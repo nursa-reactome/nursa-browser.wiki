@@ -360,7 +360,7 @@ Build
 71. <a name="build-staging-step"></a>
     Make a staging directory, `$HOME/nursa_5` for this example.
 
-72. `ssh` into the Reactome Nursa curation server and export
+72. `ssh` into the Reactome curation server and export
     the curation snapshot database:
     ````
     mysqldump --user=me --password=mine gk_central >gk_central.sql
