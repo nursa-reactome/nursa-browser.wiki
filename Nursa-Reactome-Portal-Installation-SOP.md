@@ -86,7 +86,7 @@ Build
 5. Configure Maven projects according to the various project
    README directions. Alternatively, define the profiles in the
    [Maven Settings Template](
-       https://github.com/nursa-reactome/browser/wiki/Maven-Settings-Template
+       https://github.com/nursa-reactome/nursa-browser/wiki/Maven-Settings-Template
    )
    in this wiki. The profiles defined in that template are used
    in the example Maven builds below.
