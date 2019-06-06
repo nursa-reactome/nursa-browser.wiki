@@ -577,7 +577,7 @@ Build
 
 161. Download the Reactome release `ReactomePathways.gmt` file:
      ```
-     scp release.our.org:/usr/local/gkb/GKB/scripts/release/WebELVTool/ReactomePathways.gmt \
+     scp release.our.org:/usr/local/reactomes/Reactome/production/Website/static/download/55/ReactomePathways.gmt.zip \
          $HOME/nursa_5
      ```
 
