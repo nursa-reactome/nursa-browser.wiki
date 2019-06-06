@@ -189,7 +189,7 @@ Build
         (cd fireworks-js; mvn clean package -U)
         (cd search-indexer; mvn clean package -U)
         (cd nursa-model; mvn clean install -U)
-        (cd nursa-service; mvn clean package -U -P development,solr,nursa)
+        (cd nursa-service; mvn clean package -U -P development,solr,nursa -DskipTests)
         (cd analysis-core; mvn clean install -U)
         (cd analysis-service; mvn clean package -U -P analysis-service)
         (cd gsea-desktop; mvn clean install -U)
@@ -249,12 +249,11 @@ Build
       are not forked because they are not modified for the Nursa
       portal and don't have a forked dependency.
 
-    * The `gsea-service` `skipTests` option prevents unit tests
-      from running. The `gsea-service` tests require a running
-      GSEA service and will therefore fail since the build does
+    * The `gsea-service` and `nursa-service` `skipTests` option
+      prevents unit tests from running. These service tests require
+      a running service and will therefore fail since the build does
       not start the service. The tests are enabled by default
-      because that was deemed preferable in a refactoring to make
-      the project simpler.
+      because that simplifies the project.
 
 22. Make and install the custom gsea Maven artifact:
     ```
