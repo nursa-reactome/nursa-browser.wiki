@@ -560,7 +560,7 @@ Build
      ```
      ssh release.our.org
      tar czf static.tar.gz \
-         -C /usr/local/reactomes/Reactome/production/Website/static/download \
+         -C /usr/local/reactomes/Reactome/production/Website/static/download/55 \
          ehld
      exit
      ```
