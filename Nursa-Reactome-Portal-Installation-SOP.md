@@ -37,7 +37,11 @@ Reactome build process. That process is complicated, idiosyncratic and
 changeable. There is no guide like this for the base Reactome product and
 no consolidated list of changes to the base Reactome build process. Changes
 to the process sometimes result in obscure errors that must be worked through
-on a case-by-case basis. These instructions are current as of April 2019.
+on a case-by-case basis. These instructions are current as of June 2019.
+
+*Note*: the release server static file locations are subject to change without
+notice. If a location is not found, search for it on the server or contact EBI
+to get the new location, then update this SOP accordingly.
 
 Build
 -----
