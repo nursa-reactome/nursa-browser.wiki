@@ -195,7 +195,7 @@ Build
         (cd nursa-model; mvn clean install -U)
         (cd nursa-service; mvn clean package -U -P development,solr,nursa -DskipTests)
         (cd analysis-core; mvn clean install -U)
-        (cd analysis-service; mvn clean package -U -P analysis-service)
+        (cd analysis-service; mvn clean package -U -P development,solr,static,mail,analysis-service)
         (cd gsea-desktop; mvn clean install -U)
         (cd gsea-model; mvn clean install -U)
         (cd gsea-service; mvn clean package -U -DskipTests)
