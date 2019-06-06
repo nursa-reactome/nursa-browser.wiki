@@ -102,7 +102,7 @@ Build
 11. Build and install the GSEA jar file as described in the
     `gsea-desktop` project README. This file is a prerequisite
     for the `gsea-service` build in the
-    [Build Projects](#<a name="build_projects"></a>) step.
+    [Build Projects](#build_projects) step.
    
 12. Pull the Nursa project changes, if necessary:
 
