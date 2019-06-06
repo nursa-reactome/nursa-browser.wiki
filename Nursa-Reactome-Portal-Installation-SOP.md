@@ -575,10 +575,11 @@ Build
      tar xf $HOME/nursa_5/ehld.tar.gz -C $REACTOME_HOME/Website/static/download/55
      ```
 
-161. Download the Reactome release `ReactomePathways.gmt` file:
+161. Download and unzip the Reactome release `ReactomePathways.gmt` file:
      ```
      scp release.our.org:/usr/local/reactomes/Reactome/production/Website/static/download/55/ReactomePathways.gmt.zip \
          $HOME/nursa_5
+     (cd $HOME/nursa_5; unzip ReactomePathways.gmt.zip && rm ReactomePathways.gmt.zip)
      ```
 
 162. Verify that the file does not have duplicate pathways:
