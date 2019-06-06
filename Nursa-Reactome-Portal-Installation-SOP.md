@@ -584,12 +584,13 @@ Build
 
 162. Verify that the file does not have duplicate pathways:
 
-         cut -f 1,1 ReactomePathways.gmt | sort -f | uniq -ci | grep '^[[:space:]]*[2-9]'
+         cut -f 1,1 $HOME/nursa_5/ReactomePathways.gmt | sort -f | uniq -ci | \
+            grep '^[[:space:]]*[2-9]'
 
      This command returns a list of the redundant pathways preceded by the
      occurrence count. Note that pathway names are case-insensitive. Correct
      the file as necessary to remove duplicates. Duplicate pathways are
-     reported as an error in GSEA analysis.
+     reported as an error in GSEA analysis. Notify EBI if duplicates occur.
 
 163. Copy the `.gmt` file to the GSEA and Nursa service projects:
      ```
