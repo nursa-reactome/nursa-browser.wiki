@@ -168,6 +168,14 @@
             </log4j.root>
             <!-- Reactome Server to query header and footer -->
             <template.server>https://reactome.org/</template.server>
+
+            <!--
+             Note: as of June 2019, the AnalysisService README
+             does not mention the required properties below.
+             -->
+            <cnf.startup.notification>false</cnf.startup.notification>
+            <cnf.startup.notification.from>nobody@test.com</cnf.startup.notification.from>
+            <cnf.startup.notification.to>nobody@test.com</cnf.startup.notification.to>
         </properties>
     </profile>
   </profiles>
