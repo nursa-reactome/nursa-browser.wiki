@@ -217,16 +217,26 @@ Build
 
     Notes:
 
+    * The `browser` fork is installed locally in order to pick
+      up the Nursa-specific changes.
+
     * As of April 2019, `gsea-model`, `gsea-desktop` and
       `nursa-model` are built and installed in the local
       workstation Maven repository, since there is no shared
-      Nursa Reactome repository available as yet. The `browser`
-      fork is installed locally in order to pick up the
-      Nursa-specific changes.
+      Nursa Reactome repository available as yet.
 
     * Similarly, `widgets` is designed for common use by
       other Reactome projects, but there is no plan to do so
       in the near future.
+
+    * Base Reactome projects, e.g. `analysis-service`, sometimes
+      refer to missing EBI repository artifacts, usually
+      snapshots. This base Reactome inconsistency might be
+      patched by changing the dependency version to the
+      latest version found in the
+      [EBI Maven repo](https://www.ebi.ac.uk/Tools/maven/repos/content/groups/ebi-repo).
+      If that doesn't work, contact EBI to update the snapshot
+      repo.
 
     * The Nursa Reactome `analysis-core` fork has modifications
       which are conveniences unmerged with the base Reactome
