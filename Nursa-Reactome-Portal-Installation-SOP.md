@@ -242,6 +242,13 @@ Build
       If that doesn't work, contact EBI to update the snapshot
       repo.
 
+    * `analysis-service` refers to a project named `analysis-report`
+      which as of June 2019 does not exist in the standard base Reactome
+      GitHub repositories. `analysis-service` build errors related to
+      `analysis-report` cannot be resolved until that is fixed.
+      The only work-around is to use an older version of
+      `analysis-service` and forego building `analysis-service`.
+
     * The Nursa Reactome `analysis-core` fork has modifications
       which are conveniences unmerged with the base Reactome
       repository.
