@@ -184,7 +184,7 @@ Build
          mvn clean package -U -P development,neo4j,solr,content,content-service)
         (cd data-content; mvn clean package -U)
         (cd graph-importer; mvn clean package -U)
-        (cd InteractorExporter; mvn clean package -U)
+        (cd InteractorExporter; mvn clean package -U -DskipTests)
         (cd diagram; mvn clean package -U)
         (cd diagram-converter; mvn clean package -U)
         (cd diagram-js; mvn clean package -U)
