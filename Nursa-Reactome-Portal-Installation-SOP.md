@@ -5,7 +5,7 @@ Portal (a.k.a the SPP Reactome Portal).
 
 *Note*: For illustration purposes, we assume the following environment:
 
-* MySql version 5.5
+* MySql version 5.7
 
 * Tomcat version 7
 
