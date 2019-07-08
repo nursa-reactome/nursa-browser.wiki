@@ -185,7 +185,7 @@ Build
         (cd data-content; mvn clean package -U)
         (cd graph-importer; mvn clean package -U)
         (cd InteractorExporter; mvn clean package -U -DskipTests)
-        (cd diagram; mvn clean package -U)
+        (cd diagram; mvn clean install -U)
         (cd diagram-converter; mvn clean package -U)
         (cd diagram-js; mvn clean package -U)
         (cd fireworks-layout; mvn clean install -U)
