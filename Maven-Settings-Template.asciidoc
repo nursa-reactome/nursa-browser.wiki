@@ -65,6 +65,7 @@
           <solr.host>http://localhost:8983/solr/nursa</solr.host>
           <!-- The Nursa REST API access key. -->
           <nursa.api.key>my-api-key</nursa.api.key>
+      </properties>
     </profile>
     <profile>
       <id>mail</id>
