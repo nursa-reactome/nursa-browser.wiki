@@ -189,10 +189,8 @@ Build
         (cd analysis-client; mvn clean install -U)
         (cd diagram; mvn clean install -U)
         (cd diagram-converter; mvn clean package -U)
-        (cd diagram-js; mvn clean package -U)
         (cd fireworks-layout; mvn clean install -U)
         (cd fireworks; mvn clean install -U)
-        (cd fireworks-js; mvn clean package -U)
         (cd search-indexer; mvn clean package -U)
         (cd nursa-model; mvn clean install -U)
         (cd nursa-service; mvn clean package -U -P development,solr,nursa -DskipTests)
@@ -705,10 +703,6 @@ Build
      cp $HOME/path/to/nursa-reactome/gsea-service/target/GseaService.war .
      cp $HOME/path/to/nursa-reactome/nursa-browser/target/NursaBrowser.war .
      cp $HOME/path/to/nursa-reactome/nursa-service/target/NursaService.war .
-     cp `ls $HOME/path/to/nursa-reactome/fireworks-js/target/fireworks*.war | tail -1` \
-        FireworksJs.war
-     cp `ls $HOME/path/to/nursa-reactome/diagram-js/target/diagram*.war | tail -1` \
-        DiagramJs.war
      ```
      The last two commands copy the latest version of the target `.war` file
      and rename it.
