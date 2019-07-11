@@ -102,7 +102,7 @@ Build
 11. Build and install the GSEA jar file as described in the
     `gsea-desktop` project README. This file is a prerequisite
     for the `gsea-service` build in the
-    [Build Projects](#build_projects) step.
+    [Build Projects](#build-projects) step.
    
 12. Pull the Nursa project changes, if necessary:
 
@@ -280,7 +280,7 @@ Build
 
 31. cd to the `nursa-reactome/CuratorTool` repository.
 
-32. <a name="build_slicing_run"></a>
+32. <a name="build-slicing-run"></a>
     Create a `CuratorTool` Eclipse Java run configuration with
     main class `org.gk.slicing.SlicingEngine` and VM argument
     `-Xmx8G`.
@@ -456,7 +456,7 @@ Build
     This is important to get right because it determines which curation
     changes are applied.
 
-92. Launch the `CurationTool` [Slicing run](#build_slicing_run)
+92. Launch the `CurationTool` [Slicing run](#build-slicing-run)
     configuration in Eclipse.
 
 93. Close the CuratorTool, if necessary.
@@ -694,7 +694,10 @@ Build
      The `-L` option follows symbolic links. The Linux
      version of this option is `-h`.
 
-213. Copy the webapps to the staging area, excluding the
+213. Build the service webapps with the `production` Maven profile as
+     described in the Build [projects step](#build-projects).
+
+221. Copy the webapps to the staging area, excluding the
      base Reactome product browser:
      ```
      cp $HOME/path/to/nursa-reactome/analysis-service/target/AnalysisService.war .
@@ -707,20 +710,20 @@ Build
      The last two commands copy the latest version of the target `.war` file
      and rename it.
 
-214. Bundle the Neo4j graph database:
+222. Bundle the Neo4j graph database:
 
          tar czf nursa.graphdb.v5.tar.gz -C $REACTOME_HOME/GraphDB nursa.graphdb.v5
 
-215. Bundle the static web site files:
+223. Bundle the static web site files:
      
          (cd $REACTOME_HOME/Website/static/download/55; \
           tar czf $HOME/nursa_5/static.tar.gz *)
 
-216. Bundle the dataset cache:
+224. Bundle the dataset cache:
      
          tar czf datasets.tar.gz -C $REACTOME_HOME/nursa datasets
 
-217. Archive the staging bundle for posterity:
+225. Archive the staging bundle for posterity:
 
          tar czf $HOME/path/to/backups/nursa-v5.tar.gz -C $HOME nursa_5
 
