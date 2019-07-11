@@ -316,7 +316,7 @@ Build
     max_allowed_packet=500M
     ````
 
-    This setting is required for the [slicing step](#build-slicing-step).
+    This setting is required for the [Build Slicing](#build-slicing-step) step.
 
 43. Restart MySQL.
 
@@ -695,7 +695,7 @@ Build
      version of this option is `-h`.
 
 213. Build the service webapps with the `production` Maven profile as
-     described in the Build [projects step](#build-projects).
+     described in the [Build Projects](#build-projects) step.
 
 221. Copy the webapps to the staging area, excluding the
      base Reactome product browser:
@@ -934,5 +934,5 @@ Deploy
 Redeployment
 ------------
 Update a previously deployed target AWS instance by starting
-with the Build [staging step](#build-staging-step) and the
-Deploy [transfer step](#deploy-transfer-step).
+with the [Build Staging](#build-staging-step) step and the
+[Deploy Transfer](#deploy-transfer-step) step.
