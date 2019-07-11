@@ -214,8 +214,8 @@ Build
 
     Packages can be rebuilt by prepending the Maven `clean` goal.
 
-    *Caution*: For a production deployment, replace the `development`
-    goal with `production` above.
+    *Note*: **For a production deployment, replace the `development`
+    goal with `production` above.**
 
     Notes:
 
@@ -694,7 +694,7 @@ Build
      The `-L` option follows symbolic links. The Linux
      version of this option is `-h`.
 
-213. Build the service webapps with the `production` Maven profile as
+213. Build the service webapps with the `production` Maven setting as
      described in the [Build Projects](#build-projects) step.
 
 221. Copy the webapps to the staging area, excluding the
