@@ -214,8 +214,8 @@ Build
 
     Packages can be rebuilt by prepending the Maven `clean` goal.
 
-    For a production deployment, replace the `development` goal
-    with `production` above.
+    *Caution*: For a production deployment, replace the `development`
+    goal with `production` above.
 
     Notes:
 
