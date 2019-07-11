@@ -694,8 +694,8 @@ Build
      The `-L` option follows symbolic links. The Linux
      version of this option is `-h`.
 
-213. Build the service webapps with the `production` Maven setting as
-     described in the [Build Projects](#build-projects) step.
+213. Build the deployment service webapps with the `production` Maven
+     profile as described in the [Build Projects](#build-projects) step.
 
 221. Copy the webapps to the staging area, excluding the
      base Reactome product browser:
